@@ -56,6 +56,28 @@ window.Agendamento = (function () {
     return semana >= 2 && semana <= 4 ? HORARIOS_BASE.concat(HORARIOS_NOITE) : HORARIOS_BASE.slice();
   }
 
+  // Fuso do aparelho: o navegador informa o fuso configurado no sistema (nome IANA),
+  // sem chamada de rede e sem pedir a localização. Se ele corresponde a uma das opções,
+  // ela já vem marcada; se não, fica Brasília. A pessoa pode trocar no seletor.
+  const ZONAS = {
+    'America/Sao_Paulo': 'brasilia',
+    'Europe/Lisbon': 'lisboa',
+    'Atlantic/Madeira': 'lisboa',
+    'Europe/London': 'londres',
+    'America/New_York': 'nova-york',
+    'America/Detroit': 'nova-york',
+    'America/Toronto': 'nova-york'
+  };
+
+  function fusoDoAparelho() {
+    try {
+      const zona = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      return ZONAS[zona] || 'brasilia';
+    } catch (erro) {
+      return 'brasilia';
+    }
+  }
+
   // Deslocamento fixo a partir do horário de Brasília
   function converterHorario(base, fuso) {
     const [hora, minuto] = base.split(':').map(Number);
@@ -74,7 +96,7 @@ window.Agendamento = (function () {
     function zerarEstado() {
       const hoje = hojeMeiaNoite();
       estado.modalidade = null;
-      estado.fuso = 'brasilia';
+      estado.fuso = fusoDoAparelho();
       estado.dia = null;       // 'AAAA-MM-DD'
       estado.horario = null;   // horário base, em Brasília
       estado.mesVisivel = { ano: hoje.getFullYear(), mes: hoje.getMonth() };
