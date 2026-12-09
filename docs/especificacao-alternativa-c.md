@@ -166,7 +166,7 @@ As outras três seções ganham textos novos, na voz da Maria Clara (primeira pe
 
 ## 3. Quiz de autoconhecimento
 
-Página própria da C: `site/quiz.html`, com o mesmo cabeçalho, rodapé e barra flutuante. "Voltar" no cabeçalho leva ao Início da C.
+Página própria da C: `site/quiz.html`, com o mesmo cabeçalho, rodapé e barra flutuante. "Voltar" no cabeçalho leva de volta à página da C de onde a pessoa veio, no mesmo ponto em que ela estava (por exemplo, ao convite do quiz no meio do Início); sem página de origem na C, leva ao Início.
 
 ### 3.1 Abertura
 
@@ -223,8 +223,8 @@ Abaixo do resultado:
 A C tem as mesmas páginas da A, em arquivos próprios: `sobre.html`, `atendimento.html` (âncoras `#presencial` e `#etapas`), `conteudo.html`, `duvidas.html` e `agendar.html` (passos `#/1`, `#/2` e `#/3`).
 
 - **Conteúdo e textos:** os da especificação da A, com as mudanças globais da seção 1. Três exceções, para a C falar do mesmo jeito em todas as páginas: em Atendimento, a seção "Online ou presencial" usa o título e os textos da seção 2.5; em Dúvidas, "O que é parapsicologia clínica?" traz o texto completo da Maria Clara (o primeiro flash card é o resumo dele), seguido de duas dúvidas novas com o texto "Mais dúvidas" dela: "Como o Sistema Grisa vê a pessoa?" e "E os fenômenos paranormais?", títulos provisórios (ver `site/MUDANCAS.md`). Retorno de 24/11: "ao lado de todas as ciências", e não "para além"; na dúvida sobre precognição, "uma previsão ruim é um anteprojeto, e não um projeto pronto: é possível trabalhar sobre ela."; em Conteúdo, o texto de abertura passa a "Vídeos em temporadas, sobre temas escolhidos pela Maria Clara." (rascunho), sem prometer um vídeo por semana.
-- **Linha visual e usabilidade:** as mesmas do Início e do quiz: cabeçalho com Voltar (leva ao Início da C) e menu redondos, menu com a página atual, título da página como o do quiz, seções em cartões arredondados, listas numeradas com o número num círculo, temporadas em chips, Dúvidas em cartões que abrem, ações finais em cartão de destaque, barra em pílula (2.6), voltar ao topo (2.7) e o mesmo rodapé.
-- **Agendamento:** mesmo comportamento da A, com a linha visual da C (progresso em pílula, calendário num cartão, dias e horários em pílula, bloco do passo 1 flutuante). Sem menu, sem barra em pílula e com o rodapé curto. "Voltar" no passo 1 devolve à página da C de onde a pessoa veio; "Voltar ao início" leva ao Início da C. A lógica do agendamento é a mesma da A (`agendamento.js`).
+- **Linha visual e usabilidade:** as mesmas do Início e do quiz: cabeçalho com Voltar (volta à página e ao ponto de onde a pessoa veio; sem origem na C, ao Início) e menu redondos, menu com a página atual, título da página como o do quiz, seções em cartões arredondados, listas numeradas com o número num círculo, temporadas em chips, Dúvidas em cartões que abrem, ações finais em cartão de destaque, barra em pílula (2.6), voltar ao topo (2.7) e o mesmo rodapé.
+- **Agendamento:** mesmo comportamento da A, com a linha visual da C (progresso em pílula, calendário num cartão, dias e horários em pílula, bloco do passo 1 flutuante). Sem menu, sem barra em pílula e com o rodapé curto. "Voltar" no passo 1 devolve à página da C de onde a pessoa veio, no mesmo ponto em que ela estava; "Voltar ao início" leva ao Início da C. A lógica do agendamento é a mesma da A (`agendamento.js`).
 
 ## 4. Fidelidade e regras
 

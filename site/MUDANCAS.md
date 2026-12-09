@@ -50,7 +50,7 @@ A C é um site completo: Início, quiz, páginas internas (Sobre, Atendimento, C
 **Estrutura**
 - Cabeçalho, menu, rodapé, barra em pílula, voltar ao topo e aviso são montados uma vez só por `comum-c.js`, a partir de `<body data-pagina>`. Cada página traz só o próprio conteúdo.
 - O agendamento usa a mesma lógica da A (`../agendamento.js`); a C cuida só da navegação entre os passos e do visual.
-- "Voltar" no cabeçalho das páginas internas e do quiz leva ao Início da C. No agendamento, "Voltar" no passo 1 devolve à página da C de onde a pessoa veio.
+- "Voltar" no cabeçalho das páginas internas e do quiz, e no passo 1 do agendamento, usa o histórico do navegador: a pessoa volta à página da C de onde veio e ao mesmo ponto em que estava (por exemplo, ao convite do quiz no meio do Início), e não ao topo. Sem página anterior da C (link direto ou nova aba), vai ao Início. No agendamento, cada passo é uma entrada do histórico (contada em `history.state`), e "Voltar" no passo 1 pula todas elas de uma vez.
 
 **Imagem do topo**
 - A foto original (paisagem, busto à esquerda, em cores) foi convertida para tons de cinza e recortada em retrato com o busto no centro e a parede de cima reduzida, para a figura caber inteira acima do painel de texto no celular (390 × 844). A mesa continua para baixo com a cor média dela, numa mistura gradual. Em telas mais baixas (667 px), o painel cobre parte do busto.

@@ -5,7 +5,7 @@
 'use strict';
 
 (function () {
-  const { $, $$ } = window.PercursoC;
+  const { $, $$, voltarParaOrigem } = window.PercursoC;
 
   const PASSOS = {
     1: { nome: 'Modalidade, dia e horário', progresso: 33 },
@@ -16,6 +16,16 @@
   const fluxo = window.Agendamento.criar({
     irParaPasso: (passo) => { location.hash = '#/' + passo; }
   });
+
+  // Cada passo novo cria uma entrada no histórico. "nivel" conta quantas o fluxo criou
+  // desde a chegada (guardado em history.state), para "Voltar" no passo 1 devolver a
+  // pessoa à página de origem, no mesmo ponto em que estava.
+  let nivel = 0;
+  let substituindo = false;
+  function substituir(hash) {
+    substituindo = true;
+    location.replace(hash);
+  }
   const estado = fluxo.estado;
 
   const botaoVoltar = $('#botao-voltar');
@@ -26,31 +36,31 @@
   const progressoBarra = $('#progresso-barra');
   const blocoPasso1 = $('#rodape-passo1');
 
-  // De onde a pessoa veio: "Voltar" no passo 1 devolve a essa página da C
-  const origem = (function () {
-    try {
-      const ref = new URL(document.referrer);
-      if (ref.origin === location.origin && ref.pathname.includes('/site/') && !ref.pathname.endsWith('agendar.html')) {
-        return ref.href;
-      }
-    } catch (erro) { /* sem referência */ }
-    return './';
-  })();
-
   // "Agendar online" chega com ?modalidade=online: abre o passo 1 com Online marcado
   if (new URLSearchParams(location.search).get('modalidade') === 'online') {
     estado.modalidade = 'online';
   }
   if (location.search || !/^#\/[123]$/.test(location.hash)) {
-    history.replaceState(null, '', location.pathname + '#/1');
+    history.replaceState({ nivel: 0 }, '', location.pathname + '#/1');
+  } else {
+    history.replaceState({ nivel: 0 }, '', location.href);
   }
 
   let primeiraVez = true;
 
   function aplicarPasso() {
+    // Entrada nova (passo seguinte) recebe o próximo nível; ao andar pelo histórico,
+    // vale o nível guardado; uma substituição mantém o nível atual
+    if (history.state && typeof history.state.nivel === 'number') {
+      nivel = history.state.nivel;
+    } else {
+      if (!substituindo) nivel += 1;
+      history.replaceState({ nivel }, '', location.href);
+    }
+    substituindo = false;
     const passo = Number(location.hash.replace('#/', ''));
     if (!PASSOS[passo]) {
-      location.replace('#/1');
+      substituir('#/1');
       return;
     }
     // Depois do envio, voltar (pelo navegador) leva ao Início
@@ -60,11 +70,11 @@
       return;
     }
     if (passo === 2 && !fluxo.passo1Completo()) {
-      location.replace('#/1');
+      substituir('#/1');
       return;
     }
     if (passo === 3 && !estado.enviado) {
-      location.replace('#/1');
+      substituir('#/1');
       return;
     }
 
@@ -90,9 +100,11 @@
     primeiraVez = false;
   }
 
+  // Passo 2: volta ao passo 1 pelo histórico. Passo 1: volta à página de origem.
   botaoVoltar.addEventListener('click', () => {
-    if (location.hash === '#/2') location.hash = '#/1';
-    else location.href = origem;
+    if (location.hash === '#/2' && nivel > 0) history.back();
+    else if (location.hash === '#/2') location.hash = '#/1';
+    else voltarParaOrigem(nivel);
   });
 
   $('#voltar-inicio').addEventListener('click', () => {
