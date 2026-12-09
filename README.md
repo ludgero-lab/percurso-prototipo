@@ -19,7 +19,7 @@ As regras do projeto (conteúdo, visual, acessibilidade e privacidade) estão em
 | Caminho | Conteúdo |
 |---|---|
 | `index.html`, `app.js` | Alternativa A: todas as telas, rotas por hash, menu e avisos |
-| `agendamento.js` | Lógica do agendamento, usada pela A e pela C: estado só em memória, calendário, fusos, horários, validação e resumo |
+| `agendamento.js` | Lógica do agendamento da A (a B usa as rotas da A): estado só em memória, calendário, fusos, horários, validação e resumo. A C tem a própria cópia em `site/agendamento-c.js` |
 | `estilo.css` | Base visual de todas as alternativas: tons de cinza, mobile first, até 480 px no desktop. B e C só acrescentam ao que está aqui |
 | `alternativa-b/` | Alternativa B (não alterar) |
 | `site/` | Alternativa C: Início, quiz, páginas internas e agendamento (arquivos em [`site/MUDANCAS.md`](site/MUDANCAS.md)) |

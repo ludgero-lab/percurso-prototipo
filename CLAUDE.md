@@ -17,7 +17,7 @@ Protótipo navegável, em fidelidade baixa, do site da Maria Clara Vinotti, para
 
 - HTML, CSS e JavaScript puros, sem framework, sem build e sem dependências externas (nada de CDN).
 - A alternativa A é um único `index.html` com rotas por hash (`#/inicio`, `#/sobre`, `#/agendar/1` etc.), para funcionar direto no GitHub Pages. A B tem só o Início e usa as rotas da A para o resto. A C tem uma página por tela, na própria pasta, e a moldura comum (cabeçalho, menu, rodapé, barra) é montada por `site/comum-c.js`.
-- A lógica do agendamento (calendário, fusos, validação) fica em `agendamento.js`, usada pela A e pela C.
+- A lógica do agendamento (calendário, fusos, validação) fica em `agendamento.js`, usada pela A (e pela B, pelas rotas da A). A C tem a própria cópia, `site/agendamento-c.js`, para que as mudanças da C, que é a alternativa em teste, não alterem a A.
 - Estado guardado só em memória (variáveis JS). Nada de localStorage, cookies ou envio de dados.
 
 ## Regras de conteúdo

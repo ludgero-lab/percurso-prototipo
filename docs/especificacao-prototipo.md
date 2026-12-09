@@ -124,7 +124,7 @@ Os três passos têm um rodapé curto no fim do conteúdo, com o aviso do CVV e 
 ### Passo 1: "Modalidade, dia e horário"
 
 - **"Como você prefere?"** (fieldset com legend): rádios em cartão "**Online** / Google Meet ou WhatsApp" e "**Presencial** / Balneário, Estreito". Nenhum marcado por padrão, exceto quando a pessoa chega por "Agendar online".
-- **"Horários no seu fuso"** (select com label): Brasília (UTC−3); Lisboa (UTC+0); Londres (UTC+0); Nova York (UTC−5). Já vem marcado o fuso do aparelho, que o navegador informa (`Intl.DateTimeFormat().resolvedOptions().timeZone`), sem chamada de rede e sem pedir localização: America/Sao_Paulo → Brasília; Europe/Lisbon e Atlantic/Madeira → Lisboa; Europe/London → Londres; America/New_York, America/Detroit e America/Toronto → Nova York. Qualquer outro fuso fica em Brasília. A pessoa pode trocar no seletor. Vale para a A e a C (`agendamento.js`).
+- **"Horários no seu fuso"** (select com label): Brasília (UTC−3), padrão; Lisboa (UTC+0); Londres (UTC+0); Nova York (UTC−5).
 - **Calendário** do mês atual, com botões "Mês anterior" e "Próximo mês" e o nome do mês ("Novembro de 2026"). Cabeçalho D S T Q Q S S.
   - Disponíveis: terças, quartas, quintas e sextas a partir de amanhã. São botões com borda.
   - Indisponíveis: os demais dias, em texto apagado e não clicáveis.
