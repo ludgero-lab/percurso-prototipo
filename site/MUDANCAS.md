@@ -74,6 +74,10 @@ A C é um site completo: Início, quiz, páginas internas (Sobre, Atendimento, C
 **Animação de entrada**
 - Cada elemento começa 150 ms depois do anterior (cerca de 1 s no total), em vez de um depois do outro (2 s), para não atrasar a ação.
 
+**Agendamento: fuso**
+- O seletor "Horários no seu fuso" já vem com o fuso do aparelho marcado (o navegador informa o fuso configurado no sistema; nada é enviado e não se pede localização). Fusos fora das quatro opções, como Manaus ou Tóquio, ficam em Brasília, como antes. A lógica é a compartilhada (`../agendamento.js`), então vale também para a A.
+- Limite do protótipo: só há quatro fusos, com deslocamento fixo (sem horário de verão). No site final, a lista e a conversão precisam cobrir os fusos reais.
+
 **Quiz**
 - O h1 fica sempre visível; ao começar, somem o texto de abertura e o "Começar".
 - No cartão do resultado não há contador nem "Próxima"; "Voltar" continua e devolve à pergunta 6.
