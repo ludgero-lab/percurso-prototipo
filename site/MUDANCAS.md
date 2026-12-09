@@ -49,7 +49,7 @@ A C é um site completo: Início, quiz, páginas internas (Sobre, Atendimento, C
 
 **Estrutura**
 - Cabeçalho, menu, rodapé, barra em pílula, voltar ao topo e aviso são montados uma vez só por `comum-c.js`, a partir de `<body data-pagina>`. Cada página traz só o próprio conteúdo.
-- O agendamento usa a mesma lógica da A (`../agendamento.js`); a C cuida só da navegação entre os passos e do visual.
+- O agendamento tem a própria lógica, `agendamento-c.js`, copiada da A (`../agendamento.js`) para que as mudanças da C não alterem a A. A navegação entre os passos fica em `agendar-c.js`.
 - "Voltar" no cabeçalho das páginas internas e do quiz, e no passo 1 do agendamento, usa o histórico do navegador: a pessoa volta à página da C de onde veio e ao mesmo ponto em que estava (por exemplo, ao convite do quiz no meio do Início), e não ao topo. Sem página anterior da C (link direto ou nova aba), vai ao Início. No agendamento, cada passo é uma entrada do histórico (contada em `history.state`), e "Voltar" no passo 1 pula todas elas de uma vez.
 
 **Imagem do topo**
@@ -75,7 +75,7 @@ A C é um site completo: Início, quiz, páginas internas (Sobre, Atendimento, C
 - Cada elemento começa 150 ms depois do anterior (cerca de 1 s no total), em vez de um depois do outro (2 s), para não atrasar a ação.
 
 **Agendamento: fuso**
-- O seletor "Horários no seu fuso" já vem com o fuso do aparelho marcado (o navegador informa o fuso configurado no sistema; nada é enviado e não se pede localização). Fusos fora das quatro opções, como Manaus ou Tóquio, ficam em Brasília, como antes. A lógica é a compartilhada (`../agendamento.js`), então vale também para a A.
+- O seletor "Horários no seu fuso" já vem com o fuso do aparelho marcado (o navegador informa o fuso configurado no sistema; nada é enviado e não se pede localização). Fusos fora das quatro opções, como Manaus ou Tóquio, ficam em Brasília, como antes. Vale só para a C (`agendamento-c.js`); a A continua com Brasília como padrão.
 - Limite do protótipo: só há quatro fusos, com deslocamento fixo (sem horário de verão). No site final, a lista e a conversão precisam cobrir os fusos reais.
 
 **Quiz**
@@ -130,4 +130,5 @@ A C segue a referência de estrutura e cartões em tons de cinza, para que a fas
 | `inicio-c.js` | Monta o seletor a partir de `conteudo-seletor.js` e controla os flash cards |
 | `quiz-c.js` | Perguntas, resultado, e-mail simulado e "Refazer o quiz" |
 | `conteudo-c.js` | Temporadas e lista de episódios |
-| `agendar-c.js` | Navegação entre os passos do agendamento (a lógica está em `../agendamento.js`) |
+| `agendamento-c.js` | Lógica do agendamento da C (calendário, fusos, validação, resumo), copiada da A e independente dela |
+| `agendar-c.js` | Navegação entre os passos do agendamento (a lógica está em `agendamento-c.js`) |

@@ -1,7 +1,8 @@
-/* Percurso: lógica do agendamento, compartilhada pelas alternativas A e C.
+/* Percurso: lógica do agendamento da alternativa A (a B usa as rotas da A).
+   A C tem a própria cópia, em site/agendamento-c.js.
    Liga os passos 1, 2 e 3 a uma página que tenha os mesmos ids (form-passo1, fuso,
-   calendario-dias, grade-horarios, form-passo2, nome, email…). Cada alternativa
-   cuida só da navegação entre os passos (opção irParaPasso).
+   calendario-dias, grade-horarios, form-passo2, nome, email…). A navegação entre
+   os passos fica com quem a usa (opção irParaPasso).
    Estado só em memória: nada é salvo nem enviado. */
 'use strict';
 
@@ -56,28 +57,6 @@ window.Agendamento = (function () {
     return semana >= 2 && semana <= 4 ? HORARIOS_BASE.concat(HORARIOS_NOITE) : HORARIOS_BASE.slice();
   }
 
-  // Fuso do aparelho: o navegador informa o fuso configurado no sistema (nome IANA),
-  // sem chamada de rede e sem pedir a localização. Se ele corresponde a uma das opções,
-  // ela já vem marcada; se não, fica Brasília. A pessoa pode trocar no seletor.
-  const ZONAS = {
-    'America/Sao_Paulo': 'brasilia',
-    'Europe/Lisbon': 'lisboa',
-    'Atlantic/Madeira': 'lisboa',
-    'Europe/London': 'londres',
-    'America/New_York': 'nova-york',
-    'America/Detroit': 'nova-york',
-    'America/Toronto': 'nova-york'
-  };
-
-  function fusoDoAparelho() {
-    try {
-      const zona = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      return ZONAS[zona] || 'brasilia';
-    } catch (erro) {
-      return 'brasilia';
-    }
-  }
-
   // Deslocamento fixo a partir do horário de Brasília
   function converterHorario(base, fuso) {
     const [hora, minuto] = base.split(':').map(Number);
@@ -96,7 +75,7 @@ window.Agendamento = (function () {
     function zerarEstado() {
       const hoje = hojeMeiaNoite();
       estado.modalidade = null;
-      estado.fuso = fusoDoAparelho();
+      estado.fuso = 'brasilia';
       estado.dia = null;       // 'AAAA-MM-DD'
       estado.horario = null;   // horário base, em Brasília
       estado.mesVisivel = { ano: hoje.getFullYear(), mes: hoje.getMonth() };

@@ -1,5 +1,5 @@
 /* Percurso: alternativa C, agendamento em três passos (#/1, #/2, #/3).
-   A lógica dos passos (calendário, fusos, validação, resumo) vem de ../agendamento.js;
+   A lógica dos passos (calendário, fusos, validação, resumo) vem de agendamento-c.js;
    aqui ficam só a navegação, o cabeçalho do fluxo e o bloco flutuante do passo 1.
    Estado só em memória: nada é salvo nem enviado. */
 'use strict';
