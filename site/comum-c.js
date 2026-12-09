@@ -37,11 +37,12 @@ window.PercursoC = (function () {
     '<li><a href="' + p.href + '"' + (p.id === pagina ? ' aria-current="page"' : '') + '>' + p.nome + '</a></li>'
   ).join('');
 
-  // Cabeçalho: no Início, só o menu; nas demais, Voltar (Início da C) e menu.
+  // Cabeçalho: no Início, só o menu; nas demais, Voltar e menu. Voltar leva à página da C de
+  // onde a pessoa veio, no mesmo ponto (ver voltarParaOrigem); sem origem na C, ao Início.
   // O agendamento tem o cabeçalho próprio do fluxo, no HTML da página.
   const CABECALHO =
     '<header class="cabecalho cabecalho-c' + (pagina === 'inicio' ? '' : ' cabecalho-voltar') + '" id="cabecalho">' +
-      (pagina === 'inicio' ? '' : '<a class="botao-icone botao-redondo" href="./" aria-label="Voltar">' + ICONES.voltar + '</a>') +
+      (pagina === 'inicio' ? '' : '<a class="botao-icone botao-redondo" href="./" id="voltar-cabecalho" aria-label="Voltar">' + ICONES.voltar + '</a>') +
       '<button type="button" class="botao-icone botao-redondo" id="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">' + ICONES.menu + '</button>' +
     '</header>';
 
@@ -377,5 +378,35 @@ window.PercursoC = (function () {
     };
   }
 
-  return { $, $$, comportamentoRolagem, criarBaralho };
+  // ---------------------------------------------------------------
+  // Voltar para a área de onde a pessoa veio
+  // ---------------------------------------------------------------
+  // Se a página anterior é da própria C, Voltar usa o histórico do navegador: a pessoa
+  // volta à mesma página e ao mesmo ponto em que estava (por exemplo, ao convite do quiz
+  // no meio do Início), e não ao topo. Sem página anterior da C (link direto, outra aba),
+  // vai para o Início. "entradas" = quantas entradas do histórico a própria página criou
+  // (o agendamento cria uma por passo).
+  function veioDaC() {
+    try {
+      const ref = new URL(document.referrer);
+      return ref.origin === location.origin && ref.pathname.includes('/site/') && ref.pathname !== location.pathname;
+    } catch (erro) {
+      return false;
+    }
+  }
+
+  function voltarParaOrigem(entradas) {
+    if (veioDaC() && history.length > 1) history.go(-(1 + (entradas || 0)));
+    else location.href = './';
+  }
+
+  const voltarCabecalho = $('#voltar-cabecalho');
+  if (voltarCabecalho) {
+    voltarCabecalho.addEventListener('click', (evento) => {
+      evento.preventDefault();
+      voltarParaOrigem(0);
+    });
+  }
+
+  return { $, $$, comportamentoRolagem, criarBaralho, voltarParaOrigem };
 })();
