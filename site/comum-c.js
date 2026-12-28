@@ -263,21 +263,23 @@ window.PercursoC = (function () {
   // estava à vista, a distância até o começo dele, o que estava aberto e o cartão da vez.
   // A opção escolhida em "Com o que você está chegando hoje?" e o que foi escrito ali
   // nunca entram nessa anotação. O agendamento fica de fora: usa history.state para os passos.
-  const entrada = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  // Uma visita nova começa sem anotação: se há uma, a pessoa está voltando ou recarregou.
   const pontoGuardado = !noAgendamento && history.state && history.state.ponto;
-  const voltando = Boolean(pontoGuardado && entrada && entrada.type !== 'navigate');
+  const voltando = Boolean(pontoGuardado);
   const blocos = () => $$('main > section');
   const topoNaPagina = (el) => el.getBoundingClientRect().top + window.scrollY;
 
   function guardarPonto() {
     const lista = blocos();
-    const linha = window.scrollY + $('#cabecalho').offsetHeight + 1;
+    // O bloco que a pessoa está lendo: o último que começa no terço de cima da tela, ou antes
+    const linha = window.scrollY + window.innerHeight / 3;
     let bloco = 0;
     lista.forEach((el, i) => { if (topoNaPagina(el) <= linha) bloco = i; });
     const trilho = $('.trilho');
     const ponto = {
       bloco,
       distancia: Math.round(window.scrollY - topoNaPagina(lista[bloco])),
+      altura: lista[bloco].offsetHeight,
       abertos: $$('main details[open][id], main [data-abre][aria-expanded="true"]').map((el) => el.id),
       trilho: trilho ? Math.round(trilho.scrollLeft) : 0
     };
@@ -286,23 +288,25 @@ window.PercursoC = (function () {
     } catch (erro) { /* limite de chamadas do navegador: vale a última anotação */ }
   }
 
-  function irAoPontoGuardado() {
-    const el = blocos()[pontoGuardado.bloco];
+  function irAoPonto(ponto) {
+    const el = blocos()[ponto.bloco];
     if (!el) return;
     // Se o bloco ficou mais baixo (a resposta do seletor não é guardada), não passa do fim dele
-    const distancia = Math.min(pontoGuardado.distancia, Math.max(0, el.offsetHeight - 120));
+    const encolheu = el.offsetHeight < ponto.altura;
+    const distancia = encolheu ? Math.min(ponto.distancia, Math.max(0, el.offsetHeight - 120)) : ponto.distancia;
     window.scrollTo({ top: topoNaPagina(el) + distancia, behavior: 'instant' });
     const trilho = $('.trilho');
     if (trilho) {
-      trilho.scrollTo({ left: pontoGuardado.trilho, behavior: 'instant' });
+      trilho.scrollTo({ left: ponto.trilho, behavior: 'instant' });
       trilho.dispatchEvent(new Event('scroll')); // atualiza o contador e as setas
     }
   }
 
   if (!noAgendamento) {
-    // A altura em pixels do navegador erraria quando a página volta com outro tamanho
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (voltando) {
+      // Só enquanto a página é remontada: a altura em pixels do navegador cairia no lugar errado.
+      // Depois volta a 'auto', senão o Safari do iPhone devolve a página da memória no topo.
+      history.scrollRestoration = 'manual';
       document.addEventListener('DOMContentLoaded', () => {
         pontoGuardado.abertos.forEach((id) => {
           const el = document.getElementById(id);
@@ -310,11 +314,19 @@ window.PercursoC = (function () {
           if (el.tagName === 'DETAILS') el.open = true;
           else el.click();
         });
-        irAoPontoGuardado();
+        irAoPonto(pontoGuardado);
       });
     }
+    // Página devolvida da memória, inteira: confere só a posição
+    window.addEventListener('pageshow', (evento) => {
+      const ponto = history.state && history.state.ponto;
+      if (evento.persisted && ponto) irAoPonto(ponto);
+    });
     window.addEventListener('load', () => {
-      if (voltando) irAoPontoGuardado();
+      if (voltando) {
+        irAoPonto(pontoGuardado);
+        setTimeout(() => { history.scrollRestoration = 'auto'; }, 0);
+      }
       let espera = null;
       const anotar = () => { clearTimeout(espera); espera = setTimeout(guardarPonto, 200); };
       window.addEventListener('scroll', anotar, { passive: true });

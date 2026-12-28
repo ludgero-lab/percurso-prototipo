@@ -17,14 +17,14 @@ A C é um site completo: Início, quiz, páginas internas (Atendimento e Dúvida
 - **Quem é:** foto tratada em tons de cinza (`img/maria-clara.jpg`), segunda exceção à regra de "sem fotos". O "Ler mais" traz o conteúdo de `sobre.html`, sem reescrever.
 - **Como é uma sessão:** "Ver as 8 etapas" abre só os nomes; "Ler mais" completa as frases no lugar. "Ver como funciona" e o link de Dúvidas (`./#etapas`) chegam aqui.
 - **Seletor:** nova frase de apoio. É verdadeira: a opção fica só na memória da página. O texto de "Outro motivo" vai para o WhatsApp no site final, então há um aviso junto do campo (rascunho nosso). Em "Só estou conhecendo" (rascunho nosso), "Os cartões abaixo explicam" virou "O começo desta página explica", porque a explicação mudou de lugar.
-- **Aqui você pode falar à vontade:** quatro cartões lado a lado, sem virar, com setas logo abaixo e o próximo à mostra. "Online ou no consultório" virou o quarto cartão.
+- **Aqui você pode falar à vontade:** quatro cartões lado a lado, sem virar, com setas logo abaixo e o próximo à mostra. Os três primeiros têm letra maior, para ocupar a altura do quarto, que tem mais texto. "Online ou no consultório" virou o quarto cartão.
 - **Quiz:** convite em cartão escuro com seis passos numerados, para não parecer o seletor. Mesmas perguntas.
 - **Google:** faixa própria, nota grande e as duas avaliações à vista, sem rolagem lateral.
 - **YouTube:** os dois botões abrem https://www.youtube.com/@MariaClaraParapsi em outra aba. O de inscrição só mostrava um aviso; o endereço veio do canal do vídeo que já estava na página.
 - **"Agendar" no Início:** só no topo, na barra em pílula e no bloco de contato. Saiu "Agendar online".
 - **Páginas removidas:** `sobre.html`, `conteudo.html` e `conteudo-c.js`. No site final, reavaliar uma página própria sobre ela, por causa da busca do Google.
 - **Atendimento:** horários (agora com "Você vê os horários no seu fuso."), endereço com mapa e rota, e pacote.
-- **Voltar ao mesmo ponto:** se o navegador remonta a página, `comum-c.js` recupera o bloco, o que estava aberto e o cartão da vez, anotados em `history.state`. A opção e o texto do seletor nunca entram ali.
+- **Voltar ao mesmo ponto:** se o navegador remonta a página, `comum-c.js` recupera o bloco, o que estava aberto e o cartão da vez, anotados em `history.state`. A opção e o texto do seletor nunca entram ali. Não deixar `history.scrollRestoration` em `manual` depois de carregar: o Safari do iPhone passa a voltar no topo.
 - **Separação:** faixa cinza entre os blocos do Início, no lugar de só respiro.
 
 ## 1. Em aberto (para validar com a Maria Clara)

@@ -6,6 +6,8 @@ Todos os textos marcados como **(rascunho)** foram escritos a partir das respost
 
 **Revisão 2 (aprovada):** a C passa a ter também as páginas internas e o agendamento próprios (seção 3A), com a mesma linha visual e de usabilidade do Início. Entraram também seis ajustes no Início: sem o botão redondo do WhatsApp no topo (2.1), baralho alinhado na vertical com troca para cima e para baixo (2.3), convite do quiz só com o quadro (2.4), novos textos em rascunho para três seções (2.5) e o botão de voltar ao topo (2.7).
 
+**Revisão 3 (28/12, decidida):** nova ordem do Início, com os textos dos flash cards direto na página; saem as páginas Sobre e Conteúdo; Atendimento fica só com o que é próprio dela. A ordem e os textos valem também para o site final. As seções 2, 3A e 6 já estão atualizadas; o porquê de cada mudança está em `site/MUDANCAS.md`, seção 0.
+
 ## 1. Mudanças globais (alternativas A e C)
 
 ### 1.1 CVV discreto, só no rodapé
@@ -41,25 +43,27 @@ Substituir os espaços reservados:
 
 ## 2. Alternativa C: estrutura do Início
 
-| Ordem | Seção |
+| Ordem | Bloco |
 |---|---|
-| 1 | Topo em tela cheia: imagem da identidade visual, composição tipográfica e "Agendar sessão" |
-| 2 | "Com o que você está chegando hoje?": escolha de um sentimento e resposta na própria página |
-| 3 | Baralho de flash cards: O que é, Como pode ajudar, Como é uma sessão, Quem sou eu |
-| 4 | Convite para o quiz de autoconhecimento |
-| 5 | Acolhimento e sigilo ("Aqui você pode falar à vontade") |
-| 6 | Online ou presencial ("Online ou no consultório: você escolhe") |
-| 7 | O que dizem no Google |
-| 8 | YouTube ("Conheça meu canal no YouTube") |
-| 9 | Quer conversar antes de marcar? |
-| 10 | Rodapé (seção 1.1) |
+| 1 | Topo em tela cheia: imagem da identidade visual, composição tipográfica e "Agendar sessão" (2.1) |
+| 2 | "O que é a parapsicologia clínica?" (2.3) |
+| 3 | "Quem é Maria Clara Vinotti" (2.3) |
+| 4 | "Como ela pode ajudar" (2.3) |
+| 5 | "Como é uma sessão" (2.3) |
+| 6 | "Com o que você está chegando hoje?": escolha de um sentimento e resposta na própria página (2.2) |
+| 7 | "Aqui você pode falar à vontade", em cartões lado a lado (2.5) |
+| 8 | Convite para o quiz de autoconhecimento (2.4) |
+| 9 | O que dizem no Google (2.5) |
+| 10 | YouTube ("Conheça meu canal no YouTube") (2.5) |
+| 11 | Quer conversar antes de marcar? |
+| 12 | Rodapé (seção 1.1) |
 | — | Barra flutuante em pílula com WhatsApp e Agendar sessão (2.6) e botão de voltar ao topo (2.7) |
 
-Em relação à B, sai do Início: o seletor em arco com emoções, o botão "Continuar" e a seção "Como é uma sessão" em lista (ela vira um cartão do baralho). Só o topo (seção 1) tem a altura da tela; as demais seções têm a altura do próprio conteúdo. Não há encaixe na rolagem (ver seção 2.1).
+Uma faixa cinza separa um bloco do outro. Só o topo tem a altura da tela; não há encaixe na rolagem vertical (ver seção 2.1).
 
-O cabeçalho do Início continua só com o botão de menu. O menu e o rodapé levam às páginas da própria C (seção 3A): `sobre.html`, `atendimento.html`, `conteudo.html` e `duvidas.html`.
+O cabeçalho do Início continua só com o botão de menu. O menu e o rodapé levam às páginas da própria C (seção 3A): Início, `atendimento.html` e `duvidas.html`.
 
-Todo "Agendar sessão" da C leva ao agendamento da C (`agendar.html`). "Agendar online" leva a `agendar.html?modalidade=online`, que abre o passo 1 com Online marcado. "Ver rota" leva a `atendimento.html#presencial`. Usar sempre "Agendar sessão" (não "Agendar uma sessão").
+"Agendar sessão" leva ao agendamento da C (`agendar.html`) e, no Início, aparece só no topo, na barra em pílula e em "Quer conversar antes de marcar?". "Ver rota" leva a `atendimento.html#presencial`. Usar sempre "Agendar sessão" (não "Agendar uma sessão").
 
 ### 2.1 Topo
 
@@ -77,45 +81,29 @@ Todo "Agendar sessão" da C leva ao agendamento da C (`agendar.html`). "Agendar 
 ### 2.2 "Com o que você está chegando hoje?"
 
 - h2: "Com o que você está chegando hoje?"
-- Apoio: "Escolha uma opção. Sua resposta não é guardada."
+- Apoio: "Escolha o que mais se aproxima de hoje e leia uma resposta. Você pode trocar quando quiser. Sua resposta não é guardada."
 - Opções em chips (rádios nativos estilizados como chips, num `fieldset` com legenda escondida igual ao título), nenhuma marcada no início, nesta ordem: Sensação de não merecimento · Falta de sentido na vida · Ansiedade · Depressão · Síndrome do pânico · Traumas diversos · Não encontro meu lugar no mundo · Outro motivo · Só estou conhecendo (textos aprovados com a Maria Clara em 24/11; "Não encontro meu lugar no mundo" é rótulo provisório).
 - Ao escolher, aparece abaixo, numa área `aria-live="polite"`, um cartão de resposta com o texto correspondente e duas ações:
-  - Link "Ver como funciona": rola até o baralho de flash cards e leva o foco ao título dele.
+  - Link "Ver como funciona": rola até "Como é uma sessão" e leva o foco ao título.
   - Link "Fazer o quiz de autoconhecimento": abre o quiz.
 - Trocar de opção troca o texto da resposta.
 
 **Respostas:** os rótulos e os textos de cada opção ficam em `site/conteudo-seletor.js`, única fonte desses textos (id, rótulo, texto, campo opcional e status). Os textos são da Maria Clara, com corte e ajuste de concordância apenas: não reescrever nem completar. Registro combinado com ela: nada em primeira pessoa do singular e nenhuma concordância que presuma o gênero de quem lê. "Só estou conhecendo" mantém o texto de antes, ainda em rascunho.
 
-**Outro motivo:** o cartão mostra a primeira frase do texto dela e abre um campo de texto cujo rótulo visível vem do campo `campo` do conteúdo: "Escreva com as suas palavras o que trouxe você até aqui." Abaixo do campo, o botão secundário "Conversar no WhatsApp" (aviso simulado). No site final, o texto escrito vai pré-preenchido na mensagem do WhatsApp; no protótipo, nada é guardado nem enviado.
+**Outro motivo:** o cartão mostra a primeira frase do texto dela e abre um campo de texto cujo rótulo visível vem do campo `campo` do conteúdo: "Escreva com as suas palavras o que trouxe você até aqui." Entre o rótulo e o campo, o aviso (rascunho): "Se você tocar em “Conversar no WhatsApp”, o que escrever aqui vai junto na mensagem. Se não tocar, nada é enviado." Abaixo do campo, o botão secundário "Conversar no WhatsApp" (aviso simulado). No site final, o texto escrito vai pré-preenchido na mensagem do WhatsApp; no protótipo, nada é guardado nem enviado.
 
 **Resposta visível:** ao escolher uma opção, se o cartão de resposta ficar abaixo da dobra ou atrás da barra em pílula, a página rola só o necessário para mostrá-lo, sem tirar da tela a opção tocada (sem animação com "reduzir movimento").
 
 O 188 (CVV) não aparece nas respostas: fica só no rodapé, como em todas as telas. Em Depressão e Síndrome do pânico, o encaminhamento é a avaliação médica, que já está no texto da Maria Clara.
 
-### 2.3 Baralho de flash cards
+### 2.3 Blocos de texto (2 a 5)
 
-- h2: "Para entender em poucas palavras" (com `tabindex="-1"`, para receber o foco vindo de "Ver como funciona").
-- Quatro cartões empilhados: o da frente inteiro e os de trás alinhados no centro, um pouco mais estreitos e deslocados para baixo, mostrando que há mais cartões. **Regra de hierarquia tonal:** quanto mais ao fundo, mais escuro o cartão (frente #f2f2f2, primeiro de trás #e0e0e0, último #cbcbcb). Os cartões não têm sombra: só o quadro.
-- Troca de cartão para os lados: ao avançar, o cartão da frente desliza inteiro para fora, girando de leve, e some só no fim, enquanto o seguinte sobe para o lugar. Ele sai pela direita com "Próximo" (seta da direita) ou com o dedo para a direita, e pela esquerda com o dedo para a esquerda. Ao voltar ("Anterior", seta da esquerda), o cartão anterior entra pelo mesmo lado por onde saiu: se saiu pela direita, entra da direita para a esquerda; se saiu pela esquerda, da esquerda para a direita. O cartão da frente volta para a pilha. Movimento evidente e suave (650 ms, começa e termina devagar). Com "reduzir movimento", vira troca de opacidade.
-- Acima do baralho: "Cartão X de 4". Abaixo, centralizados: dois botões redondos discretos de 48 px, só com a seta (‹ e ›), contorno fino e nome para leitor de tela ("Cartão anterior" e "Próximo cartão"); desativados nas pontas. Deslizar o cartão com o dedo, para qualquer lado, é um atalho para avançar, nunca a única forma de navegar; voltar é pela seta da esquerda.
-- Frente de cada cartão: a pergunta em destaque e o apoio "Toque para ver a resposta".
-- Tocar na frente vira o cartão (giro em Y de 450 ms) e mostra o verso. Tocar de novo volta para a frente. O cartão é um `button` com `aria-expanded`; o verso fica no DOM e é lido por leitor de tela quando aberto. Com "reduzir movimento", o giro vira uma troca de opacidade.
-- Ao trocar de cartão, o novo aparece sempre pela frente.
+Substituem o baralho de flash cards: o conteúdo aparece direto. Os textos exatos estão em `site/index.html`. "Ler mais" e "Ver as 8 etapas" abrem no mesmo lugar, com + (fechado) e − (aberto).
 
-**Conteúdo dos cartões:**
-
-1. **Frente:** "O que é a parapsicologia clínica?"
-   **Verso (resumo do texto da Maria Clara):** "A mente é uma só, mas funciona como duas: a consciente e a subconsciente. A parapsicologia clínica ajuda a entender e dar sentido ao que gerou conflitos, por meio da compreensão. Com orientação parapsicológica e hipnose, é possível reprogramar o que age sem a sua vontade consciente."
-   Link: "Mais dúvidas" → `duvidas.html#o-que-e` (a dúvida chega aberta, com o foco na pergunta). O texto completo fica lá.
-2. **Frente:** "Como ela pode ajudar?"
-   **Verso:** "Sem prometer milagres, o trabalho busca ajudar você a:" e a lista: Conduzir o seu caminho, com novas percepções diante das dificuldades. · Sintonizar com o seu jeito de ser e estar hoje, sem as sombras do passado. · Aliviar tensões e pressões que alimentam o medo de sofrer e o medo de morrer. (As três frases que a Maria Clara pediu para o Início; o topo fica curto.)
-   Link: "Ver o atendimento" → `atendimento.html`.
-3. **Frente:** "Como é uma sessão?"
-   **Verso:** "Cerca de 1h30, online ou presencial." e a lista com marcadores, sem números (é um resumo da sessão, não a contagem das 8 etapas): Conhecer a sua história. · Olhar para os sentimentos que mais marcam a sua vida. · Definir metas a curto, médio e longo prazo, juntos. · Tarefas entre as sessões, no seu tempo.
-   Link: "Ver as 8 etapas" → `atendimento.html#etapas`.
-4. **Frente:** "Quem sou eu?"
-   **Verso:** a biografia curta (seção 1.2).
-   Link: "Formação e vínculos" → `sobre.html`.
+- **O que é a parapsicologia clínica?** Texto de abertura e a pergunta "É o mesmo que psicologia?". "Ler mais": o texto da Maria Clara, sem resumir nem corrigir.
+- **Quem é Maria Clara Vinotti.** Foto tratada, em tons de cinza (`site/img/maria-clara.jpg`), e apresentação curta. "Ler mais": o conteúdo da antiga página Sobre, sem reescrever (biografia, "Formação e vínculos", "Como cheguei à parapsicologia" e "Como eu trabalho").
+- **Como ela pode ajudar.** "Sem prometer milagres, o trabalho busca ajudar você a:" e as três frases da Maria Clara. Link "Ver o atendimento" → `atendimento.html`.
+- **Como é uma sessão.** "Cerca de 1h30, online ou presencial." e os quatro itens, com marcadores. "Ver as 8 etapas" (âncora `#etapas`) abre só o nome de cada etapa; "Ler mais", no fim da lista, completa cada linha com o detalhe. Depois, o parágrafo "Sessão online".
 
 ### 2.4 Convite para o quiz
 
@@ -123,11 +111,11 @@ O 188 (CVV) não aparece nas respostas: fica só no rodapé, como em todas as te
 - Texto: "São 6 perguntas rápidas sobre os sentimentos que costumam estar por baixo dos desafios que trouxeram você até aqui. Leva cerca de 2 minutos."
 - Pílula "Começar o quiz" → abre o quiz.
 - `details` "O que é o quiz?": "Não é um diagnóstico: é um convite para olhar para a sua história com mais atenção. Nada é guardado sem a sua permissão."
-- Só o quadro do cartão, sem formas atrás nem sombra.
+- Cartão escuro, com os seis passos numerados (decorativos) e o botão claro, para não parecer o seletor. Sem formas atrás nem sombra.
 
 ### 2.5 Demais seções
 
-"O que dizem no Google" e "Quer conversar antes de marcar?" ficam como estão na B, só com os links para as páginas da C (seção 2) e "Agendar sessão" no lugar de "Agendar uma sessão". Exceção: em "O que dizem no Google", os dois cartões com espaço reservado viram duas avaliações reais do perfil no Google, iguais às da A (`docs/especificacao-prototipo.md`), com o texto limitado a 5 linhas; a linha de cima passa a "5,0 · 7 avaliações", como no perfil.
+"O que dizem no Google" e "Quer conversar antes de marcar?" ficam como estão na B, só com os links para as páginas da C (seção 2) e "Agendar sessão" no lugar de "Agendar uma sessão". Exceção: em "O que dizem no Google", os dois cartões com espaço reservado viram duas avaliações reais do perfil no Google, iguais às da A (`docs/especificacao-prototipo.md`), com o texto limitado a 5 linhas. O bloco fica numa faixa cinza, com a nota "5,0" grande, cinco estrelas e "7 avaliações", as duas avaliações uma embaixo da outra e o botão "Ver todas no Google".
 
 As outras três seções ganham textos novos, na voz da Maria Clara (primeira pessoa, como "Me chame no WhatsApp" e "Quem sou eu?"), para ficarem mais naturais.
 
@@ -137,17 +125,19 @@ As outras três seções ganham textos novos, na voz da Maria Clara (primeira pe
 - **Tudo fica entre nós.** O que você conta nas sessões é guardado em sigilo absoluto.
 - **Construímos o caminho juntos.** Entre uma sessão e outra, você recebe tarefas, áudios e filmes para seguir no seu ritmo.
 
-**Online ou presencial (rascunho):**
-- h2: "Online ou no consultório: você escolhe"
-- Cartão **Online**: "De qualquer lugar do Brasil ou do exterior, por Google Meet ou WhatsApp. Você vê os horários no seu fuso." Link "Agendar online".
-- Cartão **Presencial**: "No consultório no Balneário, Estreito, em Florianópolis (SC)." Link "Ver rota".
+**Formato:** quatro cartões lado a lado, sem virar, com o texto todo na frente. O próximo aparece na borda; setas logo abaixo do cartão, com "Cartão X de 4" entre elas; o dedo e o mouse também arrastam. O quarto cartão é o de baixo.
+
+**Online ou presencial (rascunho), o quarto cartão:**
+- Título: "Online ou no consultório: você escolhe"
+- **Online**: "De qualquer lugar do Brasil ou do exterior, por Google Meet ou WhatsApp. Você vê os horários no seu fuso."
+- **Presencial**: "No consultório no Balneário, Estreito, em Florianópolis (SC)." Link "Ver rota".
 
 **YouTube (rascunho):**
 - h2: "Conheça meu canal no YouTube" (no lugar de "No YouTube, em temporadas"): um convite a conhecer o canal, sem prometer uma frequência de vídeos.
 - Texto de convite (rascunho): "No canal, eu explico de um jeito simples como funciona a parapsicologia clínica e converso sobre sentimentos que pesam no dia a dia, como culpa, medo e mágoa. Comece por este vídeo e fique à vontade para explorar."
 - Vídeo: o espaço mostra uma capa cinza com o botão de play. Ao tocar, entra o player do vídeo https://youtu.be/3LOUZY9A1qo, carregado de `youtube-nocookie.com` (sem cookies de rastreio), e o foco vai para ele. Antes do toque não há nenhuma chamada ao YouTube. É a única exceção à regra de "nenhuma chamada de rede".
 - Abaixo do vídeo, o título real do vídeo como h3 (abaixo do h2 da seção): "Introdução à Parapsicologia Clínica | Sistema Grisa". Temporada e episódio ficam ocultos por ora.
-- No lugar de "Ver todos os episódios", um convite ao canal: o texto "Aproveite também para se inscrever no canal." (rascunho) e o botão secundário em pílula "Inscreva-se no canal" (mostra o aviso "Neste ponto abriria o canal no YouTube."). Na página Conteúdo da C, o botão do canal também passa a "Inscreva-se no canal".
+- Convite ao canal: o texto "Aproveite também para se inscrever no canal." (rascunho) e dois botões secundários em pílula, "Inscreva-se no canal" e "Ver mais vídeos no YouTube", que abrem https://www.youtube.com/@MariaClaraParapsi em outra aba.
 
 ### 2.6 Barra flutuante em pílula
 
@@ -176,10 +166,10 @@ Página própria da C: `site/quiz.html`, com o mesmo cabeçalho, rodapé e barra
 
 ### 3.2 Perguntas em baralho
 
-- Mesma linguagem visual do baralho do Início: cartão da frente com a pergunta e os de trás deslocados.
+- Cartões empilhados: o da frente com a pergunta e os de trás alinhados no centro, mais estreitos e um pouco abaixo. Quanto mais ao fundo, mais escuro (#f2f2f2, #e0e0e0, #cbcbcb). Sem sombra.
 - Acima do baralho: "Pergunta X de 6".
 - Opções como botões grandes (rádios nativos estilizados, mínimo 44 px de altura). Tocar numa opção marca a escolha.
-- "Próxima" (desativado até haver escolha) faz o cartão deslizar para fora pela direita e revela o próximo, com o mesmo movimento dos flash cards (seção 2.3). "Voltar" traz o cartão anterior de volta entrando pela direita, por onde ele saiu, com a resposta mantida. Os dois botões mantêm o texto, com a seta ao lado: aqui são decisões de um formulário, não só navegação. Com "reduzir movimento", vira troca de opacidade.
+- "Próxima" (desativado até haver escolha) faz o cartão deslizar para fora pela direita e revela o próximo, girando de leve, em 650 ms, começando e terminando devagar. "Voltar" traz o cartão anterior de volta entrando pela direita, por onde ele saiu, com a resposta mantida. Os dois botões mantêm o texto, com a seta ao lado: aqui são decisões de um formulário, não só navegação. Com "reduzir movimento", vira troca de opacidade.
 - Ao trocar de cartão, o foco vai para o título da pergunta.
 - A ordem das opções abaixo é a de exibição. A letra indica o tema e não aparece na tela.
 
@@ -220,10 +210,10 @@ Abaixo do resultado:
 
 ## 3A. Páginas internas e agendamento da C
 
-A C tem as mesmas páginas da A, em arquivos próprios: `sobre.html`, `atendimento.html` (âncoras `#presencial` e `#etapas`), `conteudo.html`, `duvidas.html` e `agendar.html` (passos `#/1`, `#/2` e `#/3`).
+A C tem, em arquivos próprios, `atendimento.html` (âncora `#presencial`), `duvidas.html` e `agendar.html` (passos `#/1`, `#/2` e `#/3`). Sobre e Conteúdo não existem mais como páginas (Revisão 3): o conteúdo de Sobre está no Início, e os vídeos ficam no YouTube.
 
-- **Conteúdo e textos:** os da especificação da A, com as mudanças globais da seção 1. Três exceções, para a C falar do mesmo jeito em todas as páginas: em Atendimento, a seção "Online ou presencial" usa o título e os textos da seção 2.5; em Dúvidas, "O que é parapsicologia clínica?" traz o texto completo da Maria Clara (o primeiro flash card é o resumo dele), seguido de duas dúvidas novas com o texto "Mais dúvidas" dela: "Como o Sistema Grisa vê a pessoa?" e "E os fenômenos paranormais?", títulos provisórios (ver `site/MUDANCAS.md`). Retorno de 24/11: "ao lado de todas as ciências", e não "para além"; na dúvida sobre precognição, "uma previsão ruim é um anteprojeto, e não um projeto pronto: é possível trabalhar sobre ela."; em Conteúdo, o texto de abertura passa a "Vídeos em temporadas, sobre temas escolhidos pela Maria Clara." (rascunho), sem prometer um vídeo por semana.
-- **Linha visual e usabilidade:** as mesmas do Início e do quiz: cabeçalho com Voltar (volta à página e ao ponto de onde a pessoa veio; sem origem na C, ao Início) e menu redondos, menu com a página atual, título da página como o do quiz, seções em cartões arredondados, listas numeradas com o número num círculo, temporadas em chips, Dúvidas em cartões que abrem, ações finais em cartão de destaque, barra em pílula (2.6), voltar ao topo (2.7) e o mesmo rodapé.
+- **Conteúdo e textos:** os da especificação da A, com as mudanças globais da seção 1. Duas exceções: Atendimento tem só horários (com o aviso do fuso), endereço com mapa e rota, e o pacote de 5 sessões; em Dúvidas, "O que é parapsicologia clínica?" traz o texto completo da Maria Clara, com a grafia revista, seguido de duas dúvidas novas com o texto "Mais dúvidas" dela: "Como o Sistema Grisa vê a pessoa?" e "E os fenômenos paranormais?", títulos provisórios (ver `site/MUDANCAS.md`). Retorno de 24/11: "ao lado de todas as ciências", e não "para além"; na dúvida sobre precognição, "uma previsão ruim é um anteprojeto, e não um projeto pronto: é possível trabalhar sobre ela."
+- **Linha visual e usabilidade:** as mesmas do Início e do quiz: cabeçalho com Voltar (volta à página e ao ponto de onde a pessoa veio; sem origem na C, ao Início) e menu redondos, menu com a página atual, título da página como o do quiz, seções em cartões arredondados, Dúvidas em cartões que abrem, ações finais em cartão de destaque, barra em pílula (2.6), voltar ao topo (2.7) e o mesmo rodapé.
 - **Agendamento:** mesmo comportamento da A, com a linha visual da C (progresso em pílula, calendário num cartão, dias e horários em pílula, bloco do passo 1 flutuante). Sem menu, sem barra em pílula e com o rodapé curto. "Voltar" no passo 1 devolve à página da C de onde a pessoa veio, no mesmo ponto em que ela estava; "Voltar ao início" leva ao Início da C. A lógica do agendamento é a mesma da A (`agendamento.js`).
 
 ## 4. Fidelidade e regras
@@ -250,14 +240,16 @@ Criar o arquivo da C, no mesmo formato do da B, com o que muda em relação à B
 - [ ] Topo da C: nome em serifa, "Parapsicóloga clínica" em itálico, h1 e apoio sobre o espaço reservado da imagem, com contraste AA; pílula "Agendar sessão", sem o botão redondo do WhatsApp.
 - [ ] Animação de entrada só acontece uma vez e não acontece com "reduzir movimento".
 - [ ] Os 9 chips aparecem na ordem de `site/conteudo-seletor.js`, funcionam com toque e teclado e cada um mostra a resposta certa; nenhuma resposta traz o 188; "Outro motivo" abre o campo com rótulo visível. Cada resposta cabe no cartão a 375 px, sem rolagem interna.
-- [ ] "Ver como funciona" rola até o baralho e leva o foco ao título.
-- [ ] Baralho: "Cartão X de 4", setas de anterior e próximo com nome acessível, giro com toque e teclado, verso lido por leitor de tela, troca de opacidade com "reduzir movimento".
-- [ ] Baralho alinhado na vertical, sem sombra, com hierarquia tonal (cada cartão de trás mais escuro) e troca para os lados, evidente e suave; o mesmo no quiz.
-- [ ] Os links dos cartões, das seções e do menu levam às páginas certas da C; nenhum link sai da C.
+- [ ] "Ver como funciona" rola até "Como é uma sessão" e leva o foco ao título.
+- [ ] "Aqui você pode falar à vontade": quatro cartões, o próximo à mostra na borda, "Cartão X de 4", setas com nome acessível, e arrastar com o dedo, o mouse e o teclado.
+- [ ] "Ler mais" e "Ver as 8 etapas" abrem no mesmo lugar, com toque e teclado.
+- [ ] Voltar de outra página devolve ao mesmo bloco, com o mesmo cartão e o que estava aberto.
+- [ ] Baralho do quiz alinhado na vertical, sem sombra, com hierarquia tonal (cada cartão de trás mais escuro) e troca para o lado, evidente e suave.
+- [ ] Os links dos cartões, das seções e do menu levam às páginas certas da C; só o canal no YouTube sai da C.
 - [ ] A barra flutuante só aparece depois que as ações principais da tela saem de vista e não esconde conteúdo nem o rodapé.
 - [ ] O botão de voltar ao topo aparece quando a página desce, leva ao topo e o foco ao h1.
-- [ ] Páginas internas da C com o conteúdo da A e a linha visual da C; âncoras `#presencial` e `#etapas` levam o foco ao título.
-- [ ] Agendamento da C cumpre os critérios do agendamento da A ("Agendar online", calendário, Lisboa, "Continuar" sem escolhas, resumo, "Alterar", validação, passo 3).
+- [ ] Páginas internas da C com a linha visual da C; a âncora `#presencial` leva o foco ao título, e `#etapas`, no Início, chega aberta.
+- [ ] Agendamento da C cumpre os critérios do agendamento da A (calendário, Lisboa, "Continuar" sem escolhas, resumo, "Alterar", validação, passo 3).
 - [ ] Quiz: 6 perguntas em baralho, "Próxima" desativado sem escolha, "Voltar" mantém a resposta, resultado correto para respostas todas A, todas B, todas C, todas D e um resultado só nos empates 3+3 e 2+2+2 (o tema da pergunta 6).
 - [ ] Resultado vira ao toque; e-mail simulado valida os três erros e mostra a mensagem de sucesso sem enviar nada.
 - [ ] "Refazer o quiz" limpa tudo.

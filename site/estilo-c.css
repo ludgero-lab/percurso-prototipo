@@ -595,6 +595,22 @@ main > .secao:last-child {
   line-height: 1.2;
 }
 
+/* Todos têm a altura do quarto cartão, o mais longo: nos três curtos, o texto é maior
+   e ocupa o espaço que sobraria embaixo */
+.trilho-lista > li:not(:last-child) h3 {
+  margin-bottom: 16px;
+  font-size: 1.625rem;
+}
+
+.trilho-lista > li:not(:last-child) p {
+  font-size: 1.375rem;
+  line-height: 1.4;
+}
+
+.trilho-lista .link {
+  margin-top: 0;
+}
+
 /* Setas logo abaixo do cartão, uma de cada lado do contador */
 .trilho-nav {
   display: flex;
