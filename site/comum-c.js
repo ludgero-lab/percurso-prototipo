@@ -22,9 +22,7 @@ window.PercursoC = (function () {
   // ---------------------------------------------------------------
   const PAGINAS = [
     { id: 'inicio', href: './', nome: 'Início' },
-    { id: 'sobre', href: 'sobre.html', nome: 'Sobre' },
     { id: 'atendimento', href: 'atendimento.html', nome: 'Atendimento' },
-    { id: 'conteudo', href: 'conteudo.html', nome: 'Conteúdo' },
     { id: 'duvidas', href: 'duvidas.html', nome: 'Dúvidas' }
   ];
   const ICONES = {
@@ -237,12 +235,12 @@ window.PercursoC = (function () {
   }
 
   // ---------------------------------------------------------------
-  // Âncoras (#presencial, #etapas): ao chegar, o foco vai para o título da seção
+  // Âncoras (#presencial, #etapas): ao chegar, o foco vai para o título do bloco
   // ---------------------------------------------------------------
   function focarAncora() {
     const alvo = location.hash.length > 1 && !location.hash.startsWith('#/') && document.getElementById(location.hash.slice(1));
     if (!alvo) return;
-    // Uma dúvida (details) chega aberta, com o foco na pergunta
+    // Um details (uma dúvida, as 8 etapas) chega aberto, com o foco no próprio botão
     if (alvo.tagName === 'DETAILS') {
       alvo.open = true;
       $('summary', alvo).focus({ preventScroll: true });
@@ -252,13 +250,87 @@ window.PercursoC = (function () {
     if (titulo) titulo.focus({ preventScroll: true });
   }
   window.addEventListener('hashchange', focarAncora);
-  window.addEventListener('load', focarAncora);
+  // Na volta pelo histórico, vale o ponto em que a pessoa estava, e não a âncora
+  window.addEventListener('load', () => { if (!voltando) focarAncora(); });
 
   // ---------------------------------------------------------------
-  // Baralho de cartões empilhados (flash cards do Início e perguntas do quiz)
+  // Voltar ao mesmo ponto da página
+  // ---------------------------------------------------------------
+  // Quase sempre o navegador devolve a página como ela estava. Quando ele a monta de novo
+  // (alguns navegadores dentro de aplicativos, aba descartada), tudo o que estava aberto
+  // volta fechado e a altura guardada por ele cai no lugar errado. Por isso, cada página
+  // anota na própria entrada do histórico (history.state, que some com a aba): o bloco que
+  // estava à vista, a distância até o começo dele, o que estava aberto e o cartão da vez.
+  // A opção escolhida em "Com o que você está chegando hoje?" e o que foi escrito ali
+  // nunca entram nessa anotação. O agendamento fica de fora: usa history.state para os passos.
+  const entrada = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  const pontoGuardado = !noAgendamento && history.state && history.state.ponto;
+  const voltando = Boolean(pontoGuardado && entrada && entrada.type !== 'navigate');
+  const blocos = () => $$('main > section');
+  const topoNaPagina = (el) => el.getBoundingClientRect().top + window.scrollY;
+
+  function guardarPonto() {
+    const lista = blocos();
+    const linha = window.scrollY + $('#cabecalho').offsetHeight + 1;
+    let bloco = 0;
+    lista.forEach((el, i) => { if (topoNaPagina(el) <= linha) bloco = i; });
+    const trilho = $('.trilho');
+    const ponto = {
+      bloco,
+      distancia: Math.round(window.scrollY - topoNaPagina(lista[bloco])),
+      abertos: $$('main details[open][id], main [data-abre][aria-expanded="true"]').map((el) => el.id),
+      trilho: trilho ? Math.round(trilho.scrollLeft) : 0
+    };
+    try {
+      history.replaceState(Object.assign({}, history.state, { ponto }), '');
+    } catch (erro) { /* limite de chamadas do navegador: vale a última anotação */ }
+  }
+
+  function irAoPontoGuardado() {
+    const el = blocos()[pontoGuardado.bloco];
+    if (!el) return;
+    // Se o bloco ficou mais baixo (a resposta do seletor não é guardada), não passa do fim dele
+    const distancia = Math.min(pontoGuardado.distancia, Math.max(0, el.offsetHeight - 120));
+    window.scrollTo({ top: topoNaPagina(el) + distancia, behavior: 'instant' });
+    const trilho = $('.trilho');
+    if (trilho) {
+      trilho.scrollTo({ left: pontoGuardado.trilho, behavior: 'instant' });
+      trilho.dispatchEvent(new Event('scroll')); // atualiza o contador e as setas
+    }
+  }
+
+  if (!noAgendamento) {
+    // A altura em pixels do navegador erraria quando a página volta com outro tamanho
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (voltando) {
+      document.addEventListener('DOMContentLoaded', () => {
+        pontoGuardado.abertos.forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (el.tagName === 'DETAILS') el.open = true;
+          else el.click();
+        });
+        irAoPontoGuardado();
+      });
+    }
+    window.addEventListener('load', () => {
+      if (voltando) irAoPontoGuardado();
+      let espera = null;
+      const anotar = () => { clearTimeout(espera); espera = setTimeout(guardarPonto, 200); };
+      window.addEventListener('scroll', anotar, { passive: true });
+      document.addEventListener('toggle', anotar, true);
+    });
+    // Ao sair por um link, anota na hora
+    document.addEventListener('click', (evento) => {
+      if (evento.target.closest('a[href]')) guardarPonto();
+    }, true);
+  }
+
+  // ---------------------------------------------------------------
+  // Baralho de cartões empilhados (perguntas e resultado do quiz)
   // ---------------------------------------------------------------
   // Cada [data-carta] recebe data-pos conforme a distância até o cartão atual:
-  // "0" na frente, "1" e "2" atrás (alinhados, um pouco abaixo), "atras" escondido, "saiu" (fora da tela, pelo lado guardado em data-lado: "direita" ou "esquerda").
+  // "0" na frente, "1" e "2" atrás (alinhados, um pouco abaixo), "atras" escondido, "saiu" (fora da tela, pela direita).
   // Só o cartão da frente fica fora do inert. Cartões que viram têm um botão
   // .carta-virar (aria-expanded) e um .carta-verso, que fica inert enquanto fechado.
   const DURACAO_TROCA = 650; // igual a --duracao-troca no CSS
@@ -287,7 +359,6 @@ window.PercursoC = (function () {
   function criarBaralho(raiz, opcoes) {
     opcoes = opcoes || {};
     let atual = 0;
-    let ignorarClique = false;
     const cartas = () => $$('[data-carta]', raiz);
 
     function posicionar() {
@@ -298,17 +369,12 @@ window.PercursoC = (function () {
       });
     }
 
-    // Avançar: o cartão da frente sai pelo lado pedido ("direita", padrão do botão
-    // Próximo, ou o lado para onde o dedo deslizou) e guarda esse lado.
-    // Voltar: o cartão anterior volta entrando pelo mesmo lado por onde saiu.
-    function irPara(indice, lado) {
+    // Avançar: o cartão da frente sai pela direita. Voltar: ele entra de novo por onde saiu.
+    function irPara(indice) {
       const lista = cartas();
       if (indice < 0 || indice >= lista.length || indice === atual) return false;
       const anterior = lista[atual];
       const tinhaFoco = anterior.contains(document.activeElement);
-      if (indice > atual) {
-        for (let i = atual; i < indice; i++) lista[i].dataset.lado = lado === 'esquerda' ? 'esquerda' : 'direita';
-      }
       atual = indice;
       posicionar();
       // O novo cartão aparece sempre pela frente; o que saiu desvira depois de sair de vista
@@ -325,14 +391,6 @@ window.PercursoC = (function () {
       return true;
     }
 
-    // Depois de deslizar o dedo, o toque que o navegador gera não vira o cartão
-    raiz.addEventListener('click', (evento) => {
-      if (!ignorarClique) return;
-      ignorarClique = false;
-      evento.preventDefault();
-      evento.stopPropagation();
-    }, true);
-
     raiz.addEventListener('click', (evento) => {
       const botao = evento.target.closest('.carta-virar');
       if (!botao) return;
@@ -340,27 +398,6 @@ window.PercursoC = (function () {
       if (opcoes.aoVirar) opcoes.aoVirar(carta);
       else virarCarta(carta, !carta.classList.contains('virada'));
     });
-
-    // Deslizar é só um atalho para avançar: o cartão sai para o lado do dedo (direita ou esquerda).
-    // Voltar é sempre pelo botão de seta para a esquerda.
-    if (opcoes.deslizar) {
-      let inicio = null;
-      raiz.addEventListener('pointerdown', (evento) => {
-        if (evento.pointerType === 'mouse' && evento.button !== 0) return;
-        inicio = { x: evento.clientX, y: evento.clientY, id: evento.pointerId };
-      });
-      raiz.addEventListener('pointerup', (evento) => {
-        if (!inicio || evento.pointerId !== inicio.id) return;
-        const dx = evento.clientX - inicio.x;
-        const dy = evento.clientY - inicio.y;
-        inicio = null;
-        if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
-        ignorarClique = true;
-        setTimeout(() => { ignorarClique = false; }, 400);
-        irPara(atual + 1, dx > 0 ? 'direita' : 'esquerda');
-      });
-      raiz.addEventListener('pointercancel', () => { inicio = null; });
-    }
 
     posicionar();
     return {

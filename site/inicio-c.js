@@ -3,7 +3,7 @@
 'use strict';
 
 (function () {
-  const { $, comportamentoRolagem, criarBaralho } = window.PercursoC;
+  const { $, $$, comportamentoRolagem } = window.PercursoC;
 
   // ---------------------------------------------------------------
   // Com o que você está chegando hoje?
@@ -39,11 +39,12 @@
         '<p id="texto-sentimento"></p>' +
         '<div class="campo campo-outros" id="campo-outros" hidden>' +
           '<label for="motivo-busca" id="rotulo-motivo"></label>' +
-          '<textarea id="motivo-busca" rows="3"></textarea>' +
+          '<p class="apoio" id="aviso-motivo">Se você tocar em “Conversar no WhatsApp”, o que escrever aqui vai junto na mensagem. Se não tocar, nada é enviado.</p>' +
+          '<textarea id="motivo-busca" rows="3" autocomplete="off" aria-describedby="aviso-motivo"></textarea>' +
           '<button type="button" class="botao botao-secundario" data-aviso="whatsapp">Conversar no WhatsApp</button>' +
         '</div>' +
         '<div class="resposta-acoes">' +
-          '<a class="link" href="#baralho" id="ver-como-funciona">Ver como funciona</a>' +
+          '<a class="link" href="#sessao" id="ver-como-funciona">Ver como funciona</a>' +
           '<a class="link" href="quiz.html">Fazer o quiz de autoconhecimento</a>' +
         '</div>' +
       '</div>';
@@ -73,38 +74,103 @@
     if (deslocar > 0) window.scrollBy({ top: deslocar, behavior: comportamentoRolagem() });
   }
 
-  // "Ver como funciona": rola até o baralho e leva o foco ao título dele
+  // "Ver como funciona": rola até "Como é uma sessão" e leva o foco ao título
   areaResposta.addEventListener('click', (evento) => {
     if (!evento.target.closest('#ver-como-funciona')) return;
     evento.preventDefault();
-    const baralho = $('#baralho');
-    baralho.scrollIntoView({ behavior: comportamentoRolagem(), block: 'start' });
-    $('#titulo-baralho').focus({ preventScroll: true });
+    $('#sessao').scrollIntoView({ behavior: comportamentoRolagem(), block: 'start' });
+    $('#titulo-sessao').focus({ preventScroll: true });
   });
 
   // ---------------------------------------------------------------
-  // Baralho de flash cards
+  // As 8 etapas: "Ler mais" completa cada linha com o detalhe, no mesmo lugar
   // ---------------------------------------------------------------
+  const botaoEtapas = $('#etapas-mais');
+  botaoEtapas.addEventListener('click', () => {
+    const aberto = $('#lista-etapas').classList.toggle('com-detalhe');
+    botaoEtapas.setAttribute('aria-expanded', String(aberto));
+  });
+
+  // ---------------------------------------------------------------
+  // "Aqui você pode falar à vontade": cartões lado a lado
+  // ---------------------------------------------------------------
+  // A rolagem lateral é a do navegador (dedo, trackpad, teclado). Aqui ficam só as setas,
+  // o contador e o arrastar com o mouse.
+  const trilho = $('#trilho-a-vontade');
+  const cartoes = $$('.trilho-lista > li', trilho);
   const contador = $('#contador-cartoes');
   const botaoAnterior = $('#cartao-anterior');
   const botaoProximo = $('#cartao-proximo');
+  let cartaoAtual = 0;
 
-  const baralho = criarBaralho($('#baralho-cartoes'), {
-    deslizar: true,
-    aoMudar(atual) {
-      const total = baralho.total();
-      contador.textContent = 'Cartão ' + (atual + 1) + ' de ' + total;
-      const focoNumBotao = document.activeElement === botaoAnterior || document.activeElement === botaoProximo;
-      botaoAnterior.disabled = atual === 0;
-      botaoProximo.disabled = atual === total - 1;
-      // Se o botão com foco ficou desativado (nas pontas), o foco vai para o cartão
-      if (focoNumBotao && document.activeElement.disabled) {
-        $('.carta-virar', baralho.carta()).focus({ preventScroll: true });
-      }
-    }
+  // Posição de rolagem que deixa o cartão i no começo da coluna (o último para no fim do trilho)
+  const posicaoDo = (i) => Math.min(
+    cartoes[i].offsetLeft - cartoes[0].offsetLeft,
+    trilho.scrollWidth - trilho.clientWidth
+  );
+
+  function irParaCartao(i) {
+    const alvo = Math.max(0, Math.min(cartoes.length - 1, i));
+    trilho.scrollTo({ left: posicaoDo(alvo), behavior: comportamentoRolagem() });
+  }
+
+  function atualizarTrilho() {
+    const distancias = cartoes.map((_, i) => Math.abs(posicaoDo(i) - trilho.scrollLeft));
+    const maisPerto = distancias.indexOf(Math.min(...distancias));
+    if (maisPerto === cartaoAtual) return;
+    cartaoAtual = maisPerto;
+    contador.textContent = 'Cartão ' + (cartaoAtual + 1) + ' de ' + cartoes.length;
+    const foco = document.activeElement;
+    botaoAnterior.disabled = cartaoAtual === 0;
+    botaoProximo.disabled = cartaoAtual === cartoes.length - 1;
+    // Nas pontas, a seta com foco é desativada: o foco passa para a outra
+    if (foco === botaoAnterior && botaoAnterior.disabled) botaoProximo.focus({ preventScroll: true });
+    if (foco === botaoProximo && botaoProximo.disabled) botaoAnterior.focus({ preventScroll: true });
+  }
+
+  trilho.addEventListener('scroll', atualizarTrilho, { passive: true });
+  botaoAnterior.addEventListener('click', () => irParaCartao(cartaoAtual - 1));
+  botaoProximo.addEventListener('click', () => irParaCartao(cartaoAtual + 1));
+
+  // Arrastar com o mouse (com o dedo, a rolagem nativa já faz isso)
+  let arraste = null;
+  let ignorarClique = false;
+  trilho.addEventListener('dragstart', (evento) => evento.preventDefault());
+  trilho.addEventListener('pointerdown', (evento) => {
+    if (evento.pointerType !== 'mouse' || evento.button !== 0) return;
+    arraste = { x: evento.clientX, rolagem: trilho.scrollLeft, cartao: cartaoAtual, moveu: false };
   });
-
-  botaoAnterior.addEventListener('click', () => baralho.irPara(baralho.atual() - 1));
-  botaoProximo.addEventListener('click', () => baralho.irPara(baralho.atual() + 1));
+  window.addEventListener('pointermove', (evento) => {
+    if (!arraste) return;
+    const dx = evento.clientX - arraste.x;
+    if (!arraste.moveu && Math.abs(dx) < 6) return;
+    arraste.moveu = true;
+    trilho.classList.add('arrastando');
+    trilho.scrollLeft = arraste.rolagem - dx;
+  });
+  function soltar(evento) {
+    if (!arraste) return;
+    const { x, cartao, moveu } = arraste;
+    arraste = null;
+    if (!moveu) return;
+    const dx = evento.clientX - x;
+    // O clique que o navegador gera ao soltar não abre o link do cartão
+    ignorarClique = true;
+    setTimeout(() => { ignorarClique = false; }, 0);
+    const passo = Math.abs(dx) < 40 ? 0 : (dx < 0 ? 1 : -1);
+    // Arraste longo: vale o cartão que ficou mais perto
+    irParaCartao(Math.abs(cartaoAtual - cartao) > 1 ? cartaoAtual : cartao + passo);
+    // O encaixe só volta quando a rolagem termina, para não haver salto
+    const encaixar = () => trilho.classList.remove('arrastando');
+    if ('onscrollend' in window) trilho.addEventListener('scrollend', encaixar, { once: true });
+    setTimeout(encaixar, 600);
+  }
+  window.addEventListener('pointerup', soltar);
+  window.addEventListener('pointercancel', soltar);
+  trilho.addEventListener('click', (evento) => {
+    if (!ignorarClique) return;
+    evento.preventDefault();
+    evento.stopPropagation();
+  }, true);
 
 })();

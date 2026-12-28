@@ -6,7 +6,26 @@ Publicação: <https://ludgero-lab.github.io/percurso-prototipo/site/>
 
 A pasta se chama `site/` (antes `alternativa-c/`) para o link do teste não mostrar "alternativa C" às pessoas participantes. O nome "alternativa C" continua na documentação.
 
-A C é um site completo: Início, quiz, páginas internas (Sobre, Atendimento, Conteúdo, Dúvidas) e agendamento, todos com a mesma linha visual e de usabilidade. Nenhum link sai da C.
+A C é um site completo: Início, quiz, páginas internas (Atendimento e Dúvidas) e agendamento, todos com a mesma linha visual e de usabilidade. O único link que sai da C é o do canal no YouTube.
+
+## 0. Revisão de 28/12 (vale sobre o resto deste arquivo e sobre a especificação)
+
+**Ordem do Início:** topo · O que é a parapsicologia clínica? · Quem é Maria Clara Vinotti · Como ela pode ajudar · Como é uma sessão · Com o que você está chegando hoje? · Aqui você pode falar à vontade · Quiz · O que dizem no Google · YouTube · Quer conversar antes de marcar? · rodapé com o CVV. Vale também para o site final.
+
+- **Baralho de flash cards:** saiu do Início; o conteúdo aparece direto nos blocos 2 a 5. A peça do baralho continua só no quiz.
+- **O que é:** o "Ler mais" traz o texto da Maria Clara exato, sem as correções de grafia feitas em Dúvidas.
+- **Quem é:** foto tratada em tons de cinza (`img/maria-clara.jpg`), segunda exceção à regra de "sem fotos". O "Ler mais" traz o conteúdo de `sobre.html`, sem reescrever.
+- **Como é uma sessão:** "Ver as 8 etapas" abre só os nomes; "Ler mais" completa as frases no lugar. "Ver como funciona" e o link de Dúvidas (`./#etapas`) chegam aqui.
+- **Seletor:** nova frase de apoio. É verdadeira: a opção fica só na memória da página. O texto de "Outro motivo" vai para o WhatsApp no site final, então há um aviso junto do campo (rascunho nosso). Em "Só estou conhecendo" (rascunho nosso), "Os cartões abaixo explicam" virou "O começo desta página explica", porque a explicação mudou de lugar.
+- **Aqui você pode falar à vontade:** quatro cartões lado a lado, sem virar, com setas logo abaixo e o próximo à mostra. "Online ou no consultório" virou o quarto cartão.
+- **Quiz:** convite em cartão escuro com seis passos numerados, para não parecer o seletor. Mesmas perguntas.
+- **Google:** faixa própria, nota grande e as duas avaliações à vista, sem rolagem lateral.
+- **YouTube:** os dois botões abrem https://www.youtube.com/@MariaClaraParapsi em outra aba. O de inscrição só mostrava um aviso; o endereço veio do canal do vídeo que já estava na página.
+- **"Agendar" no Início:** só no topo, na barra em pílula e no bloco de contato. Saiu "Agendar online".
+- **Páginas removidas:** `sobre.html`, `conteudo.html` e `conteudo-c.js`. No site final, reavaliar uma página própria sobre ela, por causa da busca do Google.
+- **Atendimento:** horários (agora com "Você vê os horários no seu fuso."), endereço com mapa e rota, e pacote.
+- **Voltar ao mesmo ponto:** se o navegador remonta a página, `comum-c.js` recupera o bloco, o que estava aberto e o cartão da vez, anotados em `history.state`. A opção e o texto do seletor nunca entram ali.
+- **Separação:** faixa cinza entre os blocos do Início, no lugar de só respiro.
 
 ## 1. Em aberto (para validar com a Maria Clara)
 
@@ -122,12 +141,11 @@ A C segue a referência de estrutura e cartões em tons de cinza, para que a fas
 |---|---|
 | `index.html` | Início |
 | `quiz.html` | Quiz de autoconhecimento |
-| `sobre.html`, `atendimento.html`, `conteudo.html`, `duvidas.html` | Páginas internas |
+| `atendimento.html`, `duvidas.html` | Páginas internas |
 | `agendar.html` | Agendamento (passos `#/1`, `#/2`, `#/3`) |
 | `estilo-c.css` | Só o que muda em relação a `../estilo.css`, em ordem: tokens, componentes, moldura, Início, páginas internas, agendamento, baralho, quiz, movimento |
 | `comum-c.js` | Moldura da página (cabeçalho, menu, rodapé, barra, voltar ao topo, aviso) e o componente de baralho |
 | `conteudo-seletor.js` | Rótulos e textos do seletor "Com o que você está chegando hoje?" (única fonte desses textos) |
-| `inicio-c.js` | Monta o seletor a partir de `conteudo-seletor.js` e controla os flash cards |
+| `inicio-c.js` | Monta o seletor a partir de `conteudo-seletor.js` e controla as 8 etapas e os cartões lado a lado |
 | `quiz-c.js` | Perguntas, resultado, e-mail simulado e "Refazer o quiz" |
-| `conteudo-c.js` | Temporadas e lista de episódios |
 | `agendar-c.js` | Navegação entre os passos do agendamento (a lógica está em `../agendamento.js`) |

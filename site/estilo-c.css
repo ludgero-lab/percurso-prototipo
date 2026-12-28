@@ -4,7 +4,7 @@
    Continua em fidelidade baixa: tons de cinza, uma cor escura, fontes do sistema.
 
    Ordem do arquivo: 1. tokens e base · 2. componentes comuns · 3. moldura da página
-   (cabeçalho, menu, rodapé, barra) · 4. Início, na ordem das seções · 5. baralho · 6. quiz */
+   (cabeçalho, menu, rodapé, barra) · 4. Início, na ordem dos blocos · 5. baralho · 6. quiz */
 
 /* ================= 1. Tokens e base ================= */
 
@@ -98,24 +98,63 @@
   padding: 0;
 }
 
-/* "O que é o quiz?" e outros details que abrem um parágrafo */
-.detalhe-c summary {
+/* Tudo que abre no mesmo lugar: "Ler mais", "Ver as 8 etapas", "O que é o quiz?".
+   details/summary ou, nas etapas, um botão com aria-expanded; + fechado, − aberto. */
+.abre > summary,
+.abre-botao {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-align: left;
   cursor: pointer;
   list-style: none;
 }
 
-.detalhe-c summary::-webkit-details-marker {
+.abre > summary::-webkit-details-marker {
   display: none;
 }
 
-.detalhe-c p {
-  margin: 4px 0 0;
+.abre > summary > span,
+.abre-botao > span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.abre > summary::after,
+.abre-botao::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--superficie-forte);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.abre[open] > summary::after,
+.abre-botao[aria-expanded="true"]::after {
+  content: "−";
+}
+
+.abre-conteudo {
+  padding-top: 8px;
+}
+
+.abre-conteudo > :last-child {
+  margin-bottom: 0;
+}
+
+.abre-conteudo h3 {
+  margin-top: 24px;
 }
 
 /* ================= 3. Moldura da página ================= */
@@ -205,7 +244,7 @@
   transition: opacity 200ms ease, visibility 0s;
 }
 
-/* ================= 4. Início, na ordem das seções ================= */
+/* ================= 4. Início, na ordem dos blocos ================= */
 
 .secao {
   padding: 40px 20px 0;
@@ -222,7 +261,7 @@
   letter-spacing: -0.01em;
 }
 
-/* Âncoras (#presencial, #etapas): o cabeçalho já entra no scroll-padding */
+/* Âncoras (#presencial, #etapas, #sessao): o cabeçalho já entra no scroll-padding */
 [id] {
   scroll-margin-top: 16px;
 }
@@ -233,6 +272,41 @@ main > .secao:last-child {
 
 .secao .reservado {
   border-radius: var(--raio-cartao);
+}
+
+/* Início: respiro maior e uma faixa entre um bloco e outro */
+[data-pagina="inicio"] main > .secao {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+[data-pagina="inicio"] main > .secao + .secao {
+  border-top: 8px solid var(--superficie-forte);
+}
+
+[data-pagina="inicio"] main > .secao > :last-child {
+  margin-bottom: 0;
+}
+
+[data-pagina="inicio"] .rodape-c {
+  margin-top: 0;
+}
+
+.secao h3 {
+  letter-spacing: -0.005em;
+}
+
+.secao p + h3 {
+  margin-top: 24px;
+}
+
+.lista-texto {
+  margin: 0 0 12px;
+  padding-left: 1.25rem;
+}
+
+.lista-texto li + li {
+  margin-top: 8px;
 }
 
 /* ---------- 1. Topo em tela cheia ---------- */
@@ -333,7 +407,64 @@ main > .secao:last-child {
   to { opacity: 1; }
 }
 
-/* ---------- 2. Com o que você está chegando hoje? ---------- */
+/* ---------- 3. Quem é Maria Clara Vinotti ---------- */
+
+.retrato {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 16px;
+  border-radius: var(--raio-cartao);
+  background: var(--superficie-forte); /* enquanto a imagem carrega */
+}
+
+/* ---------- 5. Como é uma sessão ---------- */
+
+.etapas {
+  counter-reset: etapa;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.etapas > li {
+  counter-increment: etapa;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+}
+
+.etapas > li::before {
+  content: counter(etapa);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--superficie-forte);
+  font-weight: 700;
+}
+
+.etapas p {
+  margin: 0;
+  padding-top: 4px; /* alinha a primeira linha ao centro do número */
+}
+
+.etapa-detalhe {
+  display: none;
+}
+
+.etapas.com-detalhe .etapa-detalhe {
+  display: inline;
+}
+
+.sessao-online {
+  margin-top: 16px;
+}
+
+/* ---------- 6. Com o que você está chegando hoje? ---------- */
 
 .chips {
   display: flex;
@@ -342,8 +473,8 @@ main > .secao:last-child {
   margin: 16px 0 0;
 }
 
-/* Chip: rádio nativo escondido sob o rótulo (sentimentos) ou botão com aria-pressed
-   (temporadas). O rádio continua recebendo toque, setas e leitor de tela. */
+/* Chip: rádio nativo escondido sob o rótulo. O rádio continua recebendo toque, setas
+   e leitor de tela. */
 .chip {
   position: relative;
   display: inline-flex;
@@ -369,7 +500,6 @@ main > .secao:last-child {
   cursor: pointer;
 }
 
-.chip[aria-pressed="true"],
 .chip:has(input:checked) {
   border-color: var(--escuro);
   background: var(--escuro);
@@ -385,9 +515,13 @@ main > .secao:last-child {
   margin-top: 16px;
 }
 
-/* "Outros": campo para a pessoa contar o motivo da busca (nada é guardado nem enviado) */
+/* "Outro motivo": campo para a pessoa contar o motivo da busca (nada é guardado nem enviado) */
 .campo-outros {
   margin: 0 0 12px;
+}
+
+.campo-outros .apoio {
+  margin: 0 0 8px;
 }
 
 .campo-outros textarea {
@@ -412,22 +546,184 @@ main > .secao:last-child {
   align-items: flex-start;
 }
 
-/* ---------- 3. Flash cards (o baralho em si está na parte 5) ---------- */
+/* ---------- 7. Aqui você pode falar à vontade: cartões lado a lado ---------- */
 
-/* Recorta o cartão que sai para os lados sem criar rolagem lateral.
-   Sem margem de rolagem extra: o cabeçalho já entra no scroll-padding ("Ver como funciona"). */
-.secao-baralho {
-  overflow-x: clip;
-  scroll-margin-top: 0;
+/* Rolagem lateral nativa (dedo, trackpad, teclado); com o mouse, arrastar é feito por
+   inicio-c.js. O cartão ocupa 84% da coluna para o próximo aparecer na borda. */
+.trilho {
+  margin: 16px -20px 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 20px;
+  scrollbar-width: none; /* as setas e o contador já mostram onde a pessoa está */
+  cursor: grab;
 }
 
-/* ---------- 4. Convite para o quiz ---------- */
+.trilho::-webkit-scrollbar {
+  display: none;
+}
+
+.trilho:focus-visible {
+  outline-offset: -3px;
+}
+
+.trilho.arrastando {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.trilho-lista {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 0 20px;
+}
+
+.trilho-lista > li {
+  flex: none;
+  width: calc((min(100vw, 480px) - 40px) * 0.84);
+  scroll-snap-align: start;
+}
+
+.trilho-lista h3 {
+  font-size: var(--fonte-titulo-cartao);
+  line-height: 1.2;
+}
+
+/* Setas logo abaixo do cartão, uma de cada lado do contador */
+.trilho-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.trilho-contador {
+  min-width: 7.5em;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+/* ---------- 8. Convite para o quiz ---------- */
+
+/* Escuro e com os seis passos numerados: é uma sequência de perguntas, e não uma escolha
+   só, como os chips do seletor */
+.convite-quiz {
+  padding: 28px 24px 20px;
+  background: var(--escuro);
+  color: var(--sobre-escuro);
+}
+
+.convite-quiz :focus-visible {
+  outline-color: var(--sobre-escuro);
+}
+
+.quiz-passos {
+  display: flex;
+  align-items: center;
+  margin: 4px 0 16px;
+}
+
+.quiz-passos span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #9a9a9a;
+  border-radius: 50%;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.quiz-passos span:first-child {
+  border-color: var(--sobre-escuro);
+  background: var(--sobre-escuro);
+  color: var(--escuro);
+}
+
+.quiz-passos span + span {
+  position: relative;
+  margin-left: 16px;
+}
+
+.quiz-passos span + span::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 2px);
+  width: 16px;
+  height: 2px;
+  background: #9a9a9a;
+}
+
+.botao-claro {
+  border-color: var(--sobre-escuro);
+  background: var(--sobre-escuro);
+  color: var(--escuro);
+}
 
 .convite-quiz .botao {
   margin: 4px 0;
 }
 
-/* ---------- 5 a 9. Seções mantidas da B ---------- */
+.convite-quiz .abre > summary::after {
+  background: #3d3d3d;
+}
+
+/* ---------- 9. O que dizem no Google ---------- */
+
+/* Faixa inteira em cinza, com a nota grande e os cartões em branco */
+[data-pagina="inicio"] main > .secao + .secao-avaliacoes,
+[data-pagina="inicio"] main > .secao-avaliacoes + .secao {
+  border-top: 0;
+}
+
+.secao-avaliacoes {
+  background: var(--superficie-forte);
+}
+
+.secao-avaliacoes .cartao-c {
+  background: var(--fundo);
+}
+
+.secao-avaliacoes .avaliacao-texto {
+  font-size: 1.0625rem;
+}
+
+.nota {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.nota-valor {
+  font-size: 3.5rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.nota-estrelas {
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+}
+
+.nota-total {
+  font-weight: 600;
+}
+
+/* ---------- 10. Canal no YouTube ---------- */
 
 /* Vídeo do canal: capa cinza com play; ao tocar, o player ocupa a caixa */
 .video-c.video-carregado {
@@ -458,46 +754,13 @@ main > .secao:last-child {
   border: 0;
 }
 
-/* Avaliações: rolagem de ponta a ponta, com respiro nas laterais */
-.rolagem-c {
-  margin: 16px -20px 8px;
-  padding: 0 20px 8px;
-  scroll-padding-left: 20px;
-}
-
-.rolagem-c > li {
-  flex-basis: 82%;
-}
+/* ---------- 11. Quer conversar antes de marcar? ---------- */
 
 .cartao-destaque .botoes {
   margin-bottom: 0;
 }
 
-/* ================= 4b. Páginas internas (Sobre, Atendimento, Conteúdo, Dúvidas) ================= */
-
-/* Lista numerada em cartões: o número fica num círculo (como sessões e 8 etapas) */
-.lista-numerada {
-  counter-reset: item;
-}
-
-.lista-numerada > li {
-  counter-increment: item;
-  display: grid;
-  grid-template-columns: 32px 1fr;
-  gap: 12px;
-  align-items: start;
-}
-
-.lista-numerada > li::before {
-  content: counter(item);
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--fundo);
-  font-weight: 700;
-}
+/* ================= 4b. Páginas internas (Atendimento, Dúvidas) ================= */
 
 .cartao-c .reservado {
   margin: 12px 0;
@@ -505,30 +768,6 @@ main > .secao:last-child {
 
 .cartao-c .botao {
   margin-top: 4px;
-}
-
-/* Conteúdo: temporadas em chips e episódios em linhas */
-.chips-temporadas {
-  margin: 0 0 16px;
-}
-
-.episodios-c {
-  gap: 4px;
-}
-
-.episodios-c .episodio {
-  grid-template-columns: 112px 1fr;
-  min-height: 80px;
-  padding: 8px;
-  border-radius: var(--raio-cartao);
-}
-
-.episodios-c .episodio:hover {
-  background: var(--superficie);
-}
-
-.episodios-c .reservado {
-  border-radius: var(--raio);
 }
 
 /* Dúvidas: cada pergunta num cartão que abre */
@@ -648,7 +887,13 @@ main > .secao:last-child {
   margin-top: 0;
 }
 
-/* ================= 5. Baralho de cartões (flash cards e quiz) ================= */
+/* ================= 5. Baralho de cartões (quiz) ================= */
+
+/* Recorta o cartão que sai para os lados sem criar rolagem lateral */
+.secao-baralho {
+  overflow-x: clip;
+  scroll-margin-top: 0;
+}
 
 .baralho-contador {
   margin: 4px 0 12px;
@@ -661,10 +906,6 @@ main > .secao:last-child {
 .baralho {
   display: grid;
   margin: 0 0 40px; /* espaço para os cartões de trás, que aparecem embaixo */
-}
-
-.baralho-deslizar {
-  touch-action: pan-y; /* rolagem vertical continua; o deslize lateral fica com o baralho */
 }
 
 .carta {
@@ -699,19 +940,14 @@ main > .secao:last-child {
   transform: translateY(32px) scale(0.88);
 }
 
-/* Cartão que já passou: desliza para fora pelo lado guardado em data-lado
-   (direita: botão Próximo ou dedo para a direita; esquerda: dedo para a esquerda),
-   girando de leve, e some só no fim. Ao voltar, entra pelo mesmo lado. */
+/* Cartão que já passou: desliza para fora pela direita, girando de leve, e some só no fim.
+   Ao voltar, entra pelo mesmo lado. */
 .carta[data-pos="saiu"] {
   z-index: 5;
   opacity: 0;
   transform: translateX(112%) rotate(6deg);
   pointer-events: none;
   transition: transform var(--duracao-troca) var(--curva-troca), opacity var(--duracao-troca) ease-in;
-}
-
-.carta[data-pos="saiu"][data-lado="esquerda"] {
-  transform: translateX(-112%) rotate(-6deg);
 }
 
 .carta-giro {
@@ -786,7 +1022,7 @@ main > .secao:last-child {
   margin-top: auto;
 }
 
-/* Títulos dentro dos cartões: pergunta do flash card, pergunta e resultado do quiz */
+/* Títulos dentro dos cartões: pergunta e resultado do quiz */
 .carta-pergunta,
 .resultado-titulo {
   margin: 0;
@@ -805,15 +1041,6 @@ main > .secao:last-child {
   background: var(--fundo);
   font-size: 0.875rem;
   font-weight: 600;
-}
-
-.carta-lista {
-  margin: 0 0 12px;
-  padding-left: 1.25rem;
-}
-
-.carta-lista li + li {
-  margin-top: 4px;
 }
 
 /* Botão que vira o cartão: cobre o cartão inteiro, por baixo das faces.
@@ -875,14 +1102,7 @@ main > .secao:last-child {
   cursor: default;
 }
 
-/* Início: só as setas, em botões redondos discretos e centralizados (padrão de
-   carrossel). O nome fica no aria-label; o contador "Cartão X de 4" segue visível. */
-.baralho-nav-icones {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-}
-
+/* Só a seta, em botão redondo discreto (cartões do Início). O nome fica no aria-label. */
 .botao-seta {
   width: 48px;
   min-height: 48px;
@@ -893,14 +1113,15 @@ main > .secao:last-child {
   color: var(--texto);
 }
 
-.baralho-nav .botao-seta svg {
+.botao-seta svg {
   width: 22px;
   height: 22px;
 }
 
-.baralho-nav .botao-seta:disabled {
+.botao-seta:disabled {
   border-color: var(--linha);
   color: #b0b0b0;
+  cursor: default;
 }
 
 /* ================= 6. Quiz ================= */
@@ -1010,8 +1231,7 @@ main > .secao:last-child {
     transition: opacity 300ms ease;
   }
 
-  .carta[data-pos="saiu"],
-  .carta[data-pos="saiu"][data-lado="esquerda"] {
+  .carta[data-pos="saiu"] {
     transform: none;
     transition: opacity 300ms ease;
   }

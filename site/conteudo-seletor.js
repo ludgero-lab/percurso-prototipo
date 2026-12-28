@@ -68,7 +68,7 @@ window.PercursoConteudo.seletor = [
   {
     id: 'conhecendo',
     rotulo: 'Só estou conhecendo',
-    texto: 'Que bom ter você aqui. Os cartões abaixo explicam, em poucas palavras, como a parapsicologia clínica funciona.',
+    texto: 'Que bom ter você aqui. O começo desta página explica, em poucas palavras, como a parapsicologia clínica funciona.',
     status: 'rascunho'
   }
 ];
