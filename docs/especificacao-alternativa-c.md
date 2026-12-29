@@ -14,6 +14,8 @@ Todos os textos marcados como **(rascunho)** foram escritos a partir das respost
 
 **Revisão 6 (28/12, decidida):** no Início, nome e linha ao lado do ícone de menu, à esquerda (2.1); convite no lugar do "Ler mais" em "O que é" e "Quem é" (2.3).
 
+**Revisão 7 (28/12, decidida):** sai o cartão "Online ou no consultório: você escolhe" (2.5); o convite de "O que é" passa a "Continue lendo e entenda melhor", e os convites ganham a seta dos links no lugar do + (2.3 e 4).
+
 ## 1. Mudanças globais (alternativas A e C)
 
 ### 1.1 CVV discreto, só no rodapé
@@ -69,7 +71,7 @@ Uma faixa cinza separa um bloco do outro. Não há encaixe na rolagem vertical.
 
 O rodapé leva às páginas da própria C (seção 3A): Início, `atendimento.html` e `duvidas.html`.
 
-"Agendar sessão" leva ao agendamento da C (`agendar.html`) e, no Início, aparece só na barra em pílula e em "Quer conversar antes de marcar?". "Ver rota" leva a `atendimento.html#presencial`. Usar sempre "Agendar sessão" (não "Agendar uma sessão").
+"Agendar sessão" leva ao agendamento da C (`agendar.html`) e, no Início, aparece só na barra em pílula e em "Quer conversar antes de marcar?". Usar sempre "Agendar sessão" (não "Agendar uma sessão").
 
 ### 2.0 Menu
 
@@ -114,7 +116,7 @@ Substituem o baralho de flash cards: o conteúdo aparece direto. Os textos exato
 
 **Convite:** em "O que é" e "Quem é", uma linha leve e, abaixo, a ação em destaque; as duas abrem o conteúdo com um toque. Aberto, a linha some e a ação vira "Recolher", no mesmo ponto da tela.
 
-- **O que é a parapsicologia clínica?** Texto de abertura e a pergunta "É o mesmo que psicologia?". Convite "Quer saber mais?" / "Continue lendo, nas palavras da Maria Clara": o texto da Maria Clara, sem resumir nem corrigir.
+- **O que é a parapsicologia clínica?** Texto de abertura e a pergunta "É o mesmo que psicologia?". Convite "Quer saber mais?" / "Continue lendo e entenda melhor": o texto da Maria Clara, sem resumir nem corrigir.
 - **Quem é Maria Clara Vinotti.** Foto tratada, em tons de cinza (`site/img/maria-clara.jpg`), e apresentação curta. Convite "Quer conhecer melhor a Maria Clara?" / "Continue lendo": uma citação dela, "Formação" e "Registro e associação".
 - **Como ela pode ajudar.** "Sem prometer milagres, o trabalho busca ajudar você a:" e as três frases da Maria Clara. Link "Ver o atendimento" → `atendimento.html`.
 - **Como é uma sessão.** "Cerca de 1h30, online ou presencial." e os quatro itens, com marcadores. "Ver as 8 etapas" (âncora `#etapas`) abre só o nome de cada etapa; "Ler mais", no fim da lista, completa cada linha com o detalhe. Depois, o parágrafo "Sessão online".
@@ -139,12 +141,7 @@ As outras três seções ganham textos novos, na voz da Maria Clara (primeira pe
 - **Tudo fica entre nós.** O que você conta nas sessões é guardado em sigilo absoluto.
 - **Construímos o caminho juntos.** Entre uma sessão e outra, você recebe tarefas, áudios e filmes para seguir no seu ritmo.
 
-**Formato:** quatro cartões lado a lado, sem virar, com o texto todo na frente. O próximo aparece na borda; setas logo abaixo do cartão, com "Cartão X de 4" entre elas; o dedo e o mouse também arrastam. O quarto cartão é o de baixo.
-
-**Online ou presencial (rascunho), o quarto cartão:**
-- Título: "Online ou no consultório: você escolhe"
-- **Online**: "De qualquer lugar do Brasil ou do exterior, por Google Meet ou WhatsApp. Você vê os horários no seu fuso."
-- **Presencial**: "No consultório no Balneário, Estreito, em Florianópolis (SC)." Link "Ver rota".
+**Formato:** três cartões lado a lado, sem virar, com o texto todo na frente. O próximo aparece na borda; setas logo abaixo do cartão, com "Cartão X de 3" entre elas; o dedo e o mouse também arrastam.
 
 **YouTube (rascunho):**
 - h2: "Conheça meu canal no YouTube" (no lugar de "No YouTube, em temporadas"): um convite a conhecer o canal, sem prometer uma frequência de vídeos.
@@ -234,7 +231,7 @@ A C tem, em arquivos próprios, `atendimento.html` (âncora `#presencial`), `duv
 
 Valem as regras do `CLAUDE.md`: tons de cinza, uma cor escura para ações principais, nenhuma fonte externa, nenhuma chamada de rede, estado só em memória, alvos de toque de no mínimo 44 px, contraste AA, foco visível e navegação por teclado. A única exceção nova é a fonte serifada do sistema no nome e na chamada do cabeçalho do Início (seção 2.1).
 
-**Link com seta:** link de texto que leva a outro lugar não tem sublinhado e termina com uma seta fina. O padrão está no `CLAUDE.md`. Usado em "Ver o atendimento", "Ver rota", "Ver as 8 etapas" de Dúvidas (leva ao Início) e "Prefere conversar antes? WhatsApp", no agendamento.
+**Link com seta:** link de texto que leva a outro lugar não tem sublinhado e termina com uma seta fina. O padrão está no `CLAUDE.md`. Usado em "Ver o atendimento", "Ver as 8 etapas" de Dúvidas (leva ao Início) e "Prefere conversar antes? WhatsApp", no agendamento. Os convites "Continue lendo", que abrem no lugar, usam a mesma seta; abertos, mostram "Recolher" com −.
 
 ## 5. Criar `site/MUDANCAS.md`
 
@@ -257,7 +254,7 @@ Criar o arquivo da C, no mesmo formato do da B, com o que muda em relação à B
 - [ ] O mesmo menu em todas as páginas; cada item leva ao bloco ou à página certa; fecha ao escolher, ao tocar fora e com Esc.
 - [ ] Animação de entrada só acontece uma vez e não acontece com "reduzir movimento".
 - [ ] Os 9 chips aparecem na ordem de `site/conteudo-seletor.js`, funcionam com toque e teclado e cada um mostra a resposta certa; nenhuma resposta traz o 188; "Outro motivo" abre o campo com rótulo visível. Cada resposta cabe no cartão a 375 px, sem rolagem interna.
-- [ ] "Aqui você pode falar à vontade": quatro cartões, o próximo à mostra na borda, "Cartão X de 4", setas com nome acessível, e arrastar com o dedo, o mouse e o teclado.
+- [ ] "Aqui você pode falar à vontade": três cartões, o próximo à mostra na borda, "Cartão X de 3", setas com nome acessível, e arrastar com o dedo, o mouse e o teclado.
 - [ ] Os convites e "Ver as 8 etapas" abrem e recolhem no mesmo lugar, com toque e teclado.
 - [ ] Voltar de outra página devolve ao mesmo bloco, com o mesmo cartão e o que estava aberto.
 - [ ] Baralho do quiz alinhado na vertical, sem sombra, com hierarquia tonal (cada cartão de trás mais escuro) e troca para o lado, evidente e suave.

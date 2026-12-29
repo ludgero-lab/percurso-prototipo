@@ -70,7 +70,7 @@
 }
 
 /* Link que leva a outro lugar: texto sem sublinhado e seta fina (inserida por comum-c.js).
-   O que abre no mesmo lugar usa .abre, com + e −. */
+   O que abre no mesmo lugar usa .abre, com + e −; o convite "Continue lendo" também tem a seta. */
 .link-seta {
   gap: 8px;
   text-decoration: none;
@@ -87,12 +87,14 @@
     transition: transform 200ms ease;
   }
 
-  .link-seta:focus-visible .seta {
+  .link-seta:focus-visible .seta,
+  .abre-convite > summary:focus-visible .seta {
     transform: translateX(4px);
   }
 
   @media (hover: hover) {
-    .link-seta:hover .seta {
+    .link-seta:hover .seta,
+    .abre-convite > summary:hover .seta {
       transform: translateX(4px);
     }
   }
@@ -126,7 +128,7 @@
   padding: 0;
 }
 
-/* Tudo que abre no mesmo lugar: "Continue lendo", "Ver as 8 etapas", "O que é o quiz?".
+/* Tudo que abre no mesmo lugar: "Ver as 8 etapas", "O que é o quiz?" e os convites.
    details/summary ou, nas etapas, um botão com aria-expanded; + fechado, − aberto. */
 .abre > summary,
 .abre-botao {
@@ -154,7 +156,7 @@
 }
 
 .abre > summary::after,
-.convite-acao::after,
+.abre-convite[open] .convite-acao::after,
 .abre-botao::after {
   content: "+";
   display: grid;
@@ -175,8 +177,8 @@
   content: "−";
 }
 
-/* Convite: uma linha leve e, abaixo, a ação com o + ; as duas abrem. Aberto, a ação vira
-   "Recolher" no mesmo ponto da tela: a linha some, mas guarda o lugar. */
+/* Convite: uma linha leve e, abaixo, a ação com a mesma seta dos links; as duas abrem.
+   Aberto, a ação vira "Recolher", com −, no mesmo ponto da tela: a linha some, mas guarda o lugar. */
 .abre-convite > summary {
   flex-direction: column;
   align-items: flex-start;
@@ -185,7 +187,7 @@
 }
 
 .abre-convite > summary::after {
-  display: none; /* o sinal fica junto da ação */
+  display: none; /* a seta e o − ficam junto da ação */
 }
 
 .abre-convite > summary > span {
@@ -206,11 +208,17 @@
   align-items: center;
   gap: 10px;
   min-height: 28px;
-  font-size: 1.125rem;
+  font-size: clamp(1rem, 4.8vw, 1.125rem); /* cabe numa linha, com a seta, a partir de 320 px */
   line-height: 1.35;
 }
 
-.convite-acao > span {
+.quando-fechado {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quando-aberto {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -677,25 +685,16 @@ main > .secao:last-child {
   scroll-snap-align: start;
 }
 
+/* Frases curtas, em letra grande. Todos têm a altura do cartão mais longo. */
 .trilho-lista h3 {
-  font-size: var(--fonte-titulo-cartao);
+  margin-bottom: 16px;
+  font-size: 1.625rem;
   line-height: 1.2;
 }
 
-/* Todos têm a altura do quarto cartão, o mais longo: nos três curtos, o texto é maior
-   e ocupa o espaço que sobraria embaixo */
-.trilho-lista > li:not(:last-child) h3 {
-  margin-bottom: 16px;
-  font-size: 1.625rem;
-}
-
-.trilho-lista > li:not(:last-child) p {
+.trilho-lista p {
   font-size: 1.375rem;
   line-height: 1.4;
-}
-
-.trilho-lista .link {
-  margin-top: 0;
 }
 
 /* Setas logo abaixo do cartão, uma de cada lado do contador */

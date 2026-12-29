@@ -116,8 +116,9 @@ window.PercursoC = (function () {
   document.body.insertAdjacentHTML('beforeend', FLUTUANTES + MENU +
     '<div class="aviso" id="aviso" role="status" aria-live="polite"></div>');
 
-  // Link que leva a outro lugar (.link-seta): a seta, decorativa, entra aqui, num lugar só
-  $$('.link-seta').forEach((el) => el.insertAdjacentHTML('beforeend', ICONES.seta));
+  // Link que leva a outro lugar (.link-seta) e convite "Continue lendo": a seta, decorativa,
+  // entra aqui, num lugar só
+  $$('.link-seta, .convite-acao .quando-fechado').forEach((el) => el.insertAdjacentHTML('beforeend', ICONES.seta));
 
   // ---------------------------------------------------------------
   // Avisos das interações simuladas (mesmos textos da alternativa A)

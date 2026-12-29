@@ -10,9 +10,14 @@ A C é um site completo: Início, quiz, páginas internas (Atendimento e Dúvida
 
 ## 0. Revisão de 28/12 (vale sobre o resto deste arquivo e sobre a especificação)
 
-### Quarta rodada de 28/12: nome ao lado do menu e convite
+### Quinta rodada de 28/12: um cartão a menos e seta no convite
 
 Onde houver diferença, a rodada mais recente vale sobre as de baixo.
+
+- **"Online ou no consultório: você escolhe":** o cartão saiu; ficam três em "Aqui você pode falar à vontade". No Início, online ou presencial continua em "O que é" e em "Como é uma sessão"; o bairro e a rota ficam só em Atendimento.
+- **Convite:** "Continue lendo e entenda melhor", com a seta dos links logo depois do texto. "Continue lendo", em "Quem é", ganhou a mesma seta, para os dois ficarem iguais. Aberto, continua "Recolher" com −. Observar no teste se alguém espera ir para outra página.
+
+### Quarta rodada de 28/12: nome ao lado do menu e convite
 
 - **Topo do Início:** nome e linha à esquerda do ícone de menu, na faixa que já ficava fixa; por isso, continuam à vista na rolagem. A linha tem 15 px para caber inteira a 375 px.
 - **Convite no lugar do "Ler mais":** em "O que é" e "Quem é". Aberto, a linha de convite some ("Quer saber mais?" acima de "Recolher" não faria sentido), mas guarda o espaço, para "Recolher" ficar sob o dedo. O "Ler mais" das 8 etapas não mudou.
@@ -57,7 +62,7 @@ Onde houver diferença, a rodada mais recente vale sobre as de baixo.
 ## 1. Em aberto (para validar com a Maria Clara)
 
 0. Textos propostos em 28/12, aprovados e ainda não validados por ela: linha, chamada e parágrafo do cabeçalho; "Quem é Maria Clara Vinotti" (à vista e "Ler mais"); título e apoio do seletor.
-1. Textos em rascunho: biografia, trajetória, respostas dos sentimentos, versos dos cartões, perguntas e resultados do quiz, e os textos novos de "Aqui você pode falar à vontade", "Online ou no consultório: você escolhe", "Conheça meu canal no YouTube" com o texto de convite (confirmar se os temas citados estão no canal) e a abertura de Conteúdo.
+1. Textos em rascunho: biografia, trajetória, respostas dos sentimentos, versos dos cartões, perguntas e resultados do quiz, e os textos novos de "Aqui você pode falar à vontade", "Conheça meu canal no YouTube" com o texto de convite (confirmar se os temas citados estão no canal) e a abertura de Conteúdo.
 2. Rótulos ainda em definição no seletor: "Não encontro meu lugar no mundo" (provisório) e "Só estou conhecendo" (texto em rascunho); os dois estão em primeira pessoa, que o registro combinado evita. E, no site final, o texto escrito em "Outro motivo" seguir pré-preenchido na mensagem do WhatsApp.
 3. Se o quiz entra no MVP (estava previsto para a V2).
 4. Texto do aviso do CVV no rodapé.
