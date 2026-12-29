@@ -842,8 +842,22 @@ main > .secao:last-child {
   margin: 4px 0;
 }
 
+/* Só o controle fica no centro do box; o texto que abre continua à esquerda */
+.convite-quiz .abre > summary {
+  display: flex;
+  width: fit-content;
+  margin-inline: auto;
+}
+
 .convite-quiz .abre > summary::after {
   background: #3d3d3d;
+}
+
+.quiz-nota {
+  margin-top: 12px;
+  font-size: 0.8125rem; /* 13 px */
+  line-height: 1.4;
+  color: var(--texto-suave); /* 7:1 sobre o branco */
 }
 
 /* ---------- 9. O que dizem no Google ---------- */

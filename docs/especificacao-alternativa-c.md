@@ -18,6 +18,8 @@ Todos os textos marcados como **(rascunho)** foram escritos a partir das respost
 
 **Revisão 8 (29/12, decidida):** novo convite em "Quem é"; "Como ela pode ajudar" vira três itens que abrem no lugar; "Como é uma sessão" troca os quatro tópicos por uma frase, e as 8 etapas viram uma linha do tempo com a descrição sempre à vista (2.3).
 
+**Revisão 9 (29/12, decidida):** no convite do quiz, "O que é o quiz?" centralizado, com novo texto, e a nota sobre as respostas abaixo do box (2.4).
+
 ## 1. Mudanças globais (alternativas A e C)
 
 ### 1.1 CVV discreto, só no rodapé
@@ -128,7 +130,8 @@ Substituem o baralho de flash cards: o conteúdo aparece direto. Os textos exato
 - h2: "Quiz de autoconhecimento"
 - Texto: "São 6 perguntas rápidas sobre os sentimentos que costumam estar por baixo dos desafios que trouxeram você até aqui. Leva cerca de 2 minutos."
 - Pílula "Começar o quiz" → abre o quiz.
-- `details` "O que é o quiz?": "Não é um diagnóstico: é um convite para olhar para a sua história com mais atenção. Nada é guardado sem a sua permissão."
+- `details` "O que é o quiz?", fechado por padrão, com + e −; só o controle fica centralizado no box: "Uma atividade leve, com alguns conceitos sobre autoconhecimento, para você olhar com carinho para a sua história. Não é um diagnóstico."
+- Abaixo do box, fora dele, nota pequena (13 px), à esquerda: "Suas respostas só são guardadas se você permitir."
 - Cartão escuro, com os seis passos numerados (decorativos) e o botão claro, para não parecer o seletor. Sem formas atrás nem sombra.
 
 ### 2.5 Demais seções
