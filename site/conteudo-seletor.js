@@ -1,4 +1,4 @@
-/* Percurso: alternativa C, conteúdo do seletor "Com o que você está chegando hoje?".
+/* Percurso: alternativa C, conteúdo do seletor "Como você se sente hoje?".
    Único lugar destes textos: o Início (inicio-c.js) monta as opções e as respostas a partir daqui.
    Os textos são da Maria Clara (retorno de 24/11): não reescrever, não completar.
 

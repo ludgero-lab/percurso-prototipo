@@ -6,7 +6,7 @@
   const { $, $$, comportamentoRolagem } = window.PercursoC;
 
   // ---------------------------------------------------------------
-  // Com o que você está chegando hoje?
+  // Como você se sente hoje?
   // Opções e respostas vêm de conteudo-seletor.js (textos da cliente, fora do HTML).
   // ---------------------------------------------------------------
   const OPCOES = window.PercursoConteudo.seletor;

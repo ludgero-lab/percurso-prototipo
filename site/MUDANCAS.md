@@ -10,6 +10,19 @@ A C é um site completo: Início, quiz, páginas internas (Atendimento e Dúvida
 
 ## 0. Revisão de 28/12 (vale sobre o resto deste arquivo e sobre a especificação)
 
+### Segunda rodada de 28/12: cabeçalho, "Quem é" e seletor
+
+Onde houver diferença, vale sobre a primeira rodada, logo abaixo.
+
+- **Cabeçalho do Início:** estrutura do hero iceberg, sem foto, sem moldura e sem "Agendar sessão". Menu à vista (Sobre, Atendimentos, Contato) no lugar do ícone, só no Início; Dúvidas fica no rodapé. O menu continua fixo no alto na rolagem, como o ícone era. A altura passou a ser a do conteúdo: sem a foto, a tela cheia deixaria um vazio.
+- **Efeito de recolher na rolagem:** já não existia no código, só num comentário, que saiu.
+- **Barra em pílula:** dependia do botão retirado para saber quando aparecer e surgiria sobre o cabeçalho já na abertura. Agora também espera sair de vista o que tem `data-sem-barra` (o cabeçalho do Início).
+- **`img/topo.jpg`:** nenhuma página usa mais. O arquivo ficou no repositório.
+- **Quem é:** textos novos à vista e no "Ler mais". Saíram do "Ler mais" a biografia em primeira pessoa e "Como eu trabalho"; sigilo e ausência de julgamento continuam em "Aqui você pode falar à vontade".
+- **Seletor:** título "Como você se sente hoje?" e novo texto de apoio. Opções, respostas e funcionamento iguais. O id do bloco continua `chegando`.
+
+### Primeira rodada de 28/12
+
 **Ordem do Início:** topo · O que é a parapsicologia clínica? · Quem é Maria Clara Vinotti · Como ela pode ajudar · Como é uma sessão · Com o que você está chegando hoje? · Aqui você pode falar à vontade · Quiz · O que dizem no Google · YouTube · Quer conversar antes de marcar? · rodapé com o CVV. Vale também para o site final.
 
 - **Baralho de flash cards:** saiu do Início; o conteúdo aparece direto nos blocos 2 a 5. A peça do baralho continua só no quiz.
@@ -29,6 +42,7 @@ A C é um site completo: Início, quiz, páginas internas (Atendimento e Dúvida
 
 ## 1. Em aberto (para validar com a Maria Clara)
 
+0. Textos propostos em 28/12, aprovados e ainda não validados por ela: linha, chamada e parágrafo do cabeçalho; "Quem é Maria Clara Vinotti" (à vista e "Ler mais"); título e apoio do seletor.
 1. Textos em rascunho: biografia, trajetória, respostas dos sentimentos, versos dos cartões, perguntas e resultados do quiz, e os textos novos de "Aqui você pode falar à vontade", "Online ou no consultório: você escolhe", "Conheça meu canal no YouTube" com o texto de convite (confirmar se os temas citados estão no canal) e a abertura de Conteúdo.
 2. Rótulos ainda em definição no seletor: "Não encontro meu lugar no mundo" (provisório) e "Só estou conhecendo" (texto em rascunho); os dois estão em primeira pessoa, que o registro combinado evita. E, no site final, o texto escrito em "Outro motivo" seguir pré-preenchido na mensagem do WhatsApp.
 3. Se o quiz entra no MVP (estava previsto para a V2).
@@ -47,7 +61,7 @@ A C é um site completo: Início, quiz, páginas internas (Atendimento e Dúvida
 **Avaliações do Google (A e C)**
 - A seção comporta dois cartões. Das três avaliações reais recebidas, entraram as de Ana Esther Pithan e Nestor Jose Rech, com o texto exato. A de Carla Maranhão ficou de fora: o erro de digitação ("tem medo ajudado"), mantido exato, poderia confundir no teste. A linha de cima mostra "5,0 · 7 avaliações", como no perfil.
 
-**Seletor "Com o que você está chegando hoje?" (retorno de 24/11)**
+**Seletor "Como você se sente hoje?" (retorno de 24/11)**
 - Os textos saíram do código para `conteudo-seletor.js`, lido por `inicio-c.js`, que monta os chips e as respostas. Cada item tem id, rótulo, texto, status e, em "Outro motivo", o rótulo do campo.
 - Opções: "Outros" virou "Outro motivo" e "Traumas" voltou a "Traumas diversos". "Encontrar sentido para a vida" e "Não encontro meu lugar no mundo" chegaram a ser fundidas em "Falta de sentido na vida"; a fusão foi desfeita (são experiências diferentes) e as duas voltaram como opções próprias: 9 no total.
 - Textos revistos com a cliente: nada em primeira pessoa do singular, nenhuma concordância que presuma o gênero, textos mais curtos.
@@ -71,7 +85,7 @@ A C é um site completo: Início, quiz, páginas internas (Atendimento e Dúvida
 - O agendamento usa a mesma lógica da A (`../agendamento.js`); a C cuida só da navegação entre os passos e do visual.
 - "Voltar" no cabeçalho das páginas internas e do quiz, e no passo 1 do agendamento, usa o histórico do navegador: a pessoa volta à página da C de onde veio e ao mesmo ponto em que estava (por exemplo, ao convite do quiz no meio do Início), e não ao topo. Sem página anterior da C (link direto ou nova aba), vai ao Início. No agendamento, cada passo é uma entrada do histórico (contada em `history.state`), e "Voltar" no passo 1 pula todas elas de uma vez.
 
-**Imagem do topo**
+**Imagem do topo (saiu na segunda rodada de 28/12; fica como registro)**
 - A foto original (paisagem, busto à esquerda, em cores) foi convertida para tons de cinza e recortada em retrato com o busto no centro e a parede de cima reduzida, para a figura caber inteira acima do painel de texto no celular (390 × 844). A mesa continua para baixo com a cor média dela, numa mistura gradual. Em telas mais baixas (667 px), o painel cobre parte do busto.
 
 **Vídeo do canal**
@@ -133,7 +147,7 @@ A C segue a referência de estrutura e cartões em tons de cinza, para que a fas
 - **Componentes repetidos em todas as páginas:** chips (sentimentos, temporadas), listas em cartões, listas numeradas com o número num círculo, cartão de destaque para as ações finais, Dúvidas em cartões que abrem, dias e horários em pílula.
 - **Hierarquia de títulos:** h1 das páginas internas e do quiz (32 px) > título das seções e do topo (24 px) > título dentro dos cartões (22 px) > texto (16 px) > apoio (14 a 15 px).
 - **Espaço:** respiro generoso entre seções, sem linhas divisórias.
-- **Fonte:** a única fonte nova é a serifa do sistema (`ui-serif, Georgia, serif`), no nome e na profissão do topo.
+- **Fonte:** a única fonte nova é a serifa do sistema (`ui-serif, Georgia, serif`), no nome e na chamada do cabeçalho do Início.
 
 ## 6. Arquivos
 

@@ -11,7 +11,7 @@
 :root {
   --raio: 16px;                   /* controles e blocos internos (na A são 8 px) */
   --raio-cartao: 24px;            /* cartões, seções em cartão e baralhos */
-  --fonte-titulo-secao: 1.5rem;   /* h2 das seções e h1 do topo (24 px); h1 das demais páginas: 32 px */
+  --fonte-titulo-secao: 1.5rem;   /* h2 das seções (24 px); h1 das demais páginas: 32 px */
   --fonte-titulo-cartao: 1.375rem; /* títulos dentro dos cartões: pergunta e resultado */
   --altura-cabecalho: 64px;       /* botão de 48 px + 8 px em cima e embaixo */
   --altura-barra: 88px;           /* espaço no fim da página para a barra em pílula */
@@ -23,8 +23,7 @@
   --tom-carta-frente: #f2f2f2;
   --tom-carta-atras-1: #e0e0e0;
   --tom-carta-atras-2: #cbcbcb;
-  --serifa: ui-serif, Georgia, "Times New Roman", serif; /* só no nome e na profissão do topo */
-  /* sem encaixe na rolagem: ele brigaria com a imagem parada do topo */
+  --serifa: ui-serif, Georgia, "Times New Roman", serif; /* só no nome e na chamada do topo */
   scroll-padding-top: var(--altura-cabecalho);
 }
 
@@ -56,7 +55,7 @@
   border-color: var(--borda);
 }
 
-/* Botões só de ícone: redondos, 48 px (menu, Voltar, WhatsApp do topo) */
+/* Botões só de ícone: redondos, 48 px (menu, Voltar, voltar ao topo) */
 .botao-redondo {
   border-radius: 50%;
   background: var(--superficie);
@@ -64,7 +63,7 @@
   text-decoration: none;
 }
 
-/* Variante com contorno, para ficar legível sobre a imagem do topo */
+/* Variante com contorno, para o que flutua sobre a página */
 .botao-redondo-contorno {
   border: 2px solid var(--borda);
   background: var(--fundo);
@@ -170,6 +169,33 @@
 
 .cabecalho-voltar {
   justify-content: space-between;
+}
+
+/* Início: menu à vista e centralizado, no lugar do ícone */
+.cabecalho-inicio {
+  justify-content: center;
+}
+
+.menu-visivel {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-visivel a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 12px;
+  text-decoration: none;
+}
+
+.menu-visivel a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ---------- Menu ---------- */
@@ -280,7 +306,7 @@ main > .secao:last-child {
   padding-bottom: 48px;
 }
 
-[data-pagina="inicio"] main > .secao + .secao {
+[data-pagina="inicio"] main > section + .secao {
   border-top: 8px solid var(--superficie-forte);
 }
 
@@ -309,96 +335,39 @@ main > .secao:last-child {
   margin-top: 8px;
 }
 
-/* ---------- 1. Topo em tela cheia ---------- */
+/* ---------- 1. Cabeçalho (estrutura do hero iceberg, sem imagem) ---------- */
 
-/* Topo: a primeira tela, com o quadro de texto e a ação na base, por cima da imagem */
 .topo {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: calc(100vh - var(--altura-cabecalho));
-  min-height: calc(100svh - var(--altura-cabecalho));
-  padding: 0 12px 12px;
+  padding: 24px 20px 48px;
   scroll-margin-top: 0;
-}
-
-/* Quadro arredondado da imagem: ocupa o topo inteiro e rola junto com o texto */
-.topo-moldura {
-  position: absolute;
-  top: 0;
-  right: 12px;
-  bottom: 12px;
-  left: 12px;
-  overflow: hidden;
-  border-radius: var(--raio-cartao);
-  background: var(--superficie-forte); /* enquanto a imagem carrega */
-}
-
-/* Imagem da identidade visual (tons de cinza): altura da primeira tela; o busto fica na
-   faixa de cima, acima do quadro de texto. */
-.topo-imagem {
-  display: block;
-  width: 100%;
-  height: calc(100vh - var(--altura-cabecalho) - 12px);
-  height: calc(100svh - var(--altura-cabecalho) - 12px);
-  object-fit: cover;
-  object-position: center top;
-}
-
-/* Quadro de texto e ação */
-.topo-conteudo {
-  position: relative;
-  display: grid;
-  gap: 12px;
-  padding: 12px;
-}
-
-/* Fundo claro semitransparente sobre a imagem: garante contraste AA */
-.topo-texto {
-  padding: 20px;
-  border-radius: var(--raio);
-  background: rgba(255, 255, 255, 0.9);
+  text-align: center;
 }
 
 .topo-nome {
   margin: 0 0 4px;
   font-family: var(--serifa);
-  font-size: 2.5rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
-.topo-profissao {
-  margin: 0 0 20px;
-  font-family: var(--serifa);
-  font-size: 1.25rem;
-  font-style: italic;
-  color: var(--texto-suave);
+.topo-linha {
+  margin: 0 0 32px;
 }
 
 .topo-titulo {
-  margin: 0 0 8px;
-  font-size: var(--fonte-titulo-secao);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  max-width: 9em; /* quebra nas mesmas três linhas do iceberg */
+  margin: 0 auto 24px;
+  font-family: var(--serifa);
+  font-size: clamp(2.125rem, 10.5vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
 }
 
 .topo-apoio {
   margin: 0;
-}
-
-/* Ações lado a lado: pílula principal + botão redondo do WhatsApp */
-.topo-acoes {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.topo-acoes .botao {
-  flex: 1;
-  width: auto;
+  text-wrap: pretty;
 }
 
 /* Animação de entrada (marcação de intenção): fade de 400 ms, em sequência, uma vez */
@@ -416,6 +385,17 @@ main > .secao:last-child {
   margin: 0 0 16px;
   border-radius: var(--raio-cartao);
   background: var(--superficie-forte); /* enquanto a imagem carrega */
+}
+
+.citacao {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 4px solid var(--superficie-forte);
+  font-size: 1.125rem;
+}
+
+.citacao p {
+  margin: 0;
 }
 
 /* ---------- 5. Como é uma sessão ---------- */
@@ -464,7 +444,7 @@ main > .secao:last-child {
   margin-top: 16px;
 }
 
-/* ---------- 6. Com o que você está chegando hoje? ---------- */
+/* ---------- 6. Como você se sente hoje? ---------- */
 
 .chips {
   display: flex;
@@ -1232,8 +1212,7 @@ main > .secao:last-child {
   }
 }
 
-/* "Reduzir movimento": sem entrada, sem deslize nem giro; só troca de opacidade.
-   No topo, a imagem não fica parada: rola junto com o texto. */
+/* "Reduzir movimento": sem entrada, sem deslize nem giro; só troca de opacidade. */
 @media (prefers-reduced-motion: reduce) {
 
   .barra-pilula,

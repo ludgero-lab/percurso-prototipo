@@ -15,25 +15,14 @@
 
   <main id="conteudo-principal">
 
-    <!-- 1. Topo em tela cheia -->
-    <section class="topo" aria-labelledby="titulo-topo">
-      <!-- Imagem da identidade visual (busto com flores), em retrato com o busto no centro da faixa de cima.
-           Na rolagem, a imagem fica parada e o quadro arredondado recolhe de baixo para cima (inicio-c.js).
-           Decorativa: o texto do topo já diz quem é. Exceção à regra de "sem fotos", registrada no CLAUDE.md. -->
-      <div class="topo-moldura" aria-hidden="true">
-        <img class="topo-imagem" src="img/topo.jpg" alt="" width="760" height="1600">
-      </div>
-      <div class="topo-conteudo">
-        <div class="topo-texto">
-          <p class="topo-nome entrada" style="--ordem: 0">Maria Clara Vinotti</p>
-          <p class="topo-profissao entrada" style="--ordem: 1">Parapsicóloga clínica</p>
-          <h1 class="topo-titulo entrada" id="titulo-topo" tabindex="-1" style="--ordem: 2">Parapsicologia clínica feita com acolhimento e parceria</h1>
-          <p class="topo-apoio entrada" style="--ordem: 3">Um espaço para olhar para os seus desafios no seu ritmo, entender a sua história e conduzir o seu caminho com mais consciência, online ou em Florianópolis.</p>
-        </div>
-        <div class="topo-acoes entrada" id="topo-acoes" data-acoes style="--ordem: 4">
-          <a class="botao botao-principal" href="agendar.html">Agendar sessão</a>
-        </div>
-      </div>
+    <!-- 1. Cabeçalho, na estrutura do hero iceberg: menu (montado por comum-c.js), nome, linha,
+         chamada e parágrafo. Sem foto e sem botão. data-sem-barra: a barra em pílula espera
+         este bloco sair da tela para aparecer. -->
+    <section class="topo" aria-labelledby="titulo-topo" data-sem-barra>
+      <p class="topo-nome entrada" style="--ordem: 0">Maria Clara Vinotti</p>
+      <p class="topo-linha entrada" style="--ordem: 1">Parapsicologia clínica do Sistema Grisa.</p>
+      <h1 class="topo-titulo entrada" id="titulo-topo" tabindex="-1" style="--ordem: 2">Abre-se o caminho de uma nova possibilidade.</h1>
+      <p class="topo-apoio entrada" style="--ordem: 3">Parapsicologia clínica feita com acolhimento e parceria: um espaço para olhar para os seus desafios no seu ritmo, entender a sua história e conduzir o seu caminho com mais consciência, online ou em Florianópolis.</p>
     </section>
 
     <!-- 2. O que é a parapsicologia clínica? -->
@@ -52,29 +41,26 @@
       </details>
     </section>
 
-    <!-- 3. Quem é Maria Clara Vinotti (o "Ler mais" traz o que era a página Sobre) -->
+    <!-- 3. Quem é Maria Clara Vinotti (textos propostos, a validar com a Maria Clara) -->
     <section class="secao" id="quem-e" aria-labelledby="titulo-quem-e">
-      <h2 id="titulo-quem-e">Quem é Maria Clara Vinotti</h2>
+      <h2 id="titulo-quem-e" tabindex="-1">Quem é Maria Clara Vinotti</h2>
       <img class="retrato" src="img/maria-clara.jpg" alt="Maria Clara Vinotti sorrindo, com cabelo escuro na altura dos ombros e roupa clara" width="720" height="720">
-      <p>Parapsicóloga clínica em Florianópolis, atende há sete anos, no consultório e online. Professora de Letras, especializou-se em Parapsicologia Clínica pelo Sistema Grisa.</p>
+      <p>Professora de Letras, chegou à parapsicologia pela curiosidade sobre fenômenos que aconteciam com ela. Atende como parapsicóloga clínica há sete anos, com formação pelo Sistema Grisa.</p>
       <details class="abre" id="quem-e-mais">
         <summary><span>Ler mais</span></summary>
         <div class="abre-conteudo">
-          <p>Professora de Letras (Português e Inglês), especialista em Gestão Escolar e especialista em análise, orientação e hipnoterapia em Parapsicologia Clínica pelo Sistema Grisa. Atendo há sete anos.</p>
-          <h3>Formação e vínculos</h3>
-          <ul class="lista-c">
-            <li class="cartao-c"><p><strong>Sistema Grisa.</strong> Formação inicial pelo IPAPPI e continuidade no Método Grisa.</p></li>
-            <li class="cartao-c"><p><strong>Registro FATECPR,</strong> Curitiba.</p></li>
-            <li class="cartao-c"><p><strong>ABPSIG.</strong> Associada, com carteira de parapsicóloga clínica.</p></li>
-            <li class="cartao-c"><p><strong>Aprimoramento em hipnose,</strong> pelo Método Grisa.</p></li>
+          <blockquote class="citacao">
+            <p>“Compreender a minha história, me deparar com minhas inseguranças e tantos medos, me fez perceber quantos talentos haviam desabrochado.”</p>
+          </blockquote>
+          <h3>Formação</h3>
+          <ul class="lista-texto">
+            <li>Parapsicologia clínica (análise, orientação e hipnoterapia): formação inicial pelo IPAPPI, continuidade e aprimoramento em hipnose pelo Método Grisa.</li>
+            <li>Letras (Português e Inglês) e especialização em Gestão Escolar.</li>
           </ul>
-          <h3>Como cheguei à parapsicologia</h3>
-          <p>A parapsicologia chegou em minha vida pela curiosidade que tinha sobre alguns fenômenos que aconteciam comigo. Compreender a minha história, me deparar com minhas inseguranças e tantos medos, me fez perceber quantos talentos haviam desabrochado.</p>
-          <h3>Como eu trabalho</h3>
-          <ul class="lista-c">
-            <li class="cartao-c"><p><strong>Ninguém é julgado.</strong> Separo o ato da pessoa.</p></li>
-            <li class="cartao-c"><p><strong>Sigilo absoluto.</strong></p></li>
-            <li class="cartao-c"><p><strong>Não prometo milagres.</strong> Ofereço acolhimento e parceria.</p></li>
+          <h3>Registro e associação</h3>
+          <ul class="lista-texto">
+            <li>Registro FATECPR, Curitiba.</li>
+            <li>Associada à ABPSIG, com carteira de parapsicóloga clínica.</li>
           </ul>
         </div>
       </details>
@@ -123,12 +109,12 @@
       <p class="sessao-online"><strong>Sessão online:</strong> Dura o mesmo que a presencial, cerca de uma hora e meia, por WhatsApp ou Google Meet. Atende brasileiros de qualquer região e que moram no exterior.</p>
     </section>
 
-    <!-- 6. Com o que você está chegando hoje? -->
+    <!-- 6. Como você se sente hoje? -->
     <section class="secao" id="chegando" aria-labelledby="titulo-chegando">
-      <h2 id="titulo-chegando">Com o que você está chegando hoje?</h2>
-      <p class="apoio">Escolha o que mais se aproxima de hoje e leia uma resposta. Você pode trocar quando quiser. Sua resposta não é guardada.</p>
+      <h2 id="titulo-chegando">Como você se sente hoje?</h2>
+      <p class="apoio">Às vezes é difícil dar nome ao que se sente. Estes são alguns motivos que levam pessoas a procurar uma parapsicóloga clínica. Toque no que mais se aproxima de você: não há resposta certa, e a sua escolha não é guardada.</p>
       <fieldset class="chips" id="chips-sentimento">
-        <legend class="so-leitor">Com o que você está chegando hoje?</legend>
+        <legend class="so-leitor">Como você se sente hoje?</legend>
         <!-- As opções são montadas por inicio-c.js a partir de conteudo-seletor.js -->
       </fieldset>
       <!-- Resposta: o cartão é criado na primeira escolha; depois só o texto muda -->
@@ -224,7 +210,7 @@
     <!-- 11. Quer conversar antes de marcar? -->
     <section class="secao" id="conversar" aria-labelledby="titulo-conversar">
       <div class="cartao-c cartao-destaque">
-        <h2 id="titulo-conversar">Quer conversar antes de marcar?</h2>
+        <h2 id="titulo-conversar" tabindex="-1">Quer conversar antes de marcar?</h2>
         <p>Me chame no WhatsApp. Se já sabe o dia, escolha o horário aqui no site.</p>
         <div class="botoes" data-acoes>
           <button type="button" class="botao botao-secundario" data-aviso="whatsapp">Conversar no WhatsApp</button>

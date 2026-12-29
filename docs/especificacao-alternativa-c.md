@@ -8,6 +8,8 @@ Todos os textos marcados como **(rascunho)** foram escritos a partir das respost
 
 **Revisão 3 (28/12, decidida):** nova ordem do Início, com os textos dos flash cards direto na página; saem as páginas Sobre e Conteúdo; Atendimento fica só com o que é próprio dela. A ordem e os textos valem também para o site final. As seções 2, 3A e 6 já estão atualizadas; o porquê de cada mudança está em `site/MUDANCAS.md`, seção 0.
 
+**Revisão 4 (28/12, decidida):** cabeçalho do Início na estrutura do hero iceberg, com menu à vista, sem foto e sem botão (2.1); novos textos em "Quem é Maria Clara Vinotti" (2.3) e no seletor (2.2). Os textos novos são propostas aprovadas, ainda a validar com a Maria Clara.
+
 ## 1. Mudanças globais (alternativas A e C)
 
 ### 1.1 CVV discreto, só no rodapé
@@ -45,12 +47,12 @@ Substituir os espaços reservados:
 
 | Ordem | Bloco |
 |---|---|
-| 1 | Topo em tela cheia: imagem da identidade visual, composição tipográfica e "Agendar sessão" (2.1) |
+| 1 | Cabeçalho: menu à vista, nome, linha, chamada e parágrafo (2.1) |
 | 2 | "O que é a parapsicologia clínica?" (2.3) |
 | 3 | "Quem é Maria Clara Vinotti" (2.3) |
 | 4 | "Como ela pode ajudar" (2.3) |
 | 5 | "Como é uma sessão" (2.3) |
-| 6 | "Com o que você está chegando hoje?": escolha de um sentimento e resposta na própria página (2.2) |
+| 6 | "Como você se sente hoje?": escolha de um sentimento e resposta na própria página (2.2) |
 | 7 | "Aqui você pode falar à vontade", em cartões lado a lado (2.5) |
 | 8 | Convite para o quiz de autoconhecimento (2.4) |
 | 9 | O que dizem no Google (2.5) |
@@ -59,29 +61,28 @@ Substituir os espaços reservados:
 | 12 | Rodapé (seção 1.1) |
 | — | Barra flutuante em pílula com WhatsApp e Agendar sessão (2.6) e botão de voltar ao topo (2.7) |
 
-Uma faixa cinza separa um bloco do outro. Só o topo tem a altura da tela; não há encaixe na rolagem vertical (ver seção 2.1).
+Uma faixa cinza separa um bloco do outro. Não há encaixe na rolagem vertical.
 
-O cabeçalho do Início continua só com o botão de menu. O menu e o rodapé levam às páginas da própria C (seção 3A): Início, `atendimento.html` e `duvidas.html`.
+O Início tem o menu à vista (2.1), no lugar do ícone; as demais páginas continuam com o ícone. O menu do ícone e o rodapé levam às páginas da própria C (seção 3A): Início, `atendimento.html` e `duvidas.html`.
 
-"Agendar sessão" leva ao agendamento da C (`agendar.html`) e, no Início, aparece só no topo, na barra em pílula e em "Quer conversar antes de marcar?". "Ver rota" leva a `atendimento.html#presencial`. Usar sempre "Agendar sessão" (não "Agendar uma sessão").
+"Agendar sessão" leva ao agendamento da C (`agendar.html`) e, no Início, aparece só na barra em pílula e em "Quer conversar antes de marcar?". "Ver rota" leva a `atendimento.html#presencial`. Usar sempre "Agendar sessão" (não "Agendar uma sessão").
 
-### 2.1 Topo
+### 2.1 Cabeçalho
 
-- Ocupa a altura da tela do celular (menos o cabeçalho).
-- Rolagem: o topo rola inteiro, com a imagem e o quadro de texto juntos, sem efeito. Sem encaixe na rolagem. (Efeitos de imagem parada ficam para a implementação final.)
-- Fundo: a imagem da identidade visual (busto com flores), em tons de cinza, em `site/img/topo.jpg`, no lugar do espaço reservado. Ela foi recortada em retrato com o busto no centro da faixa de cima, acima do painel de texto; abaixo, a superfície da mesa continua sem emenda. É decorativa (`alt=""`), local (sem chamada de rede) e a única foto do protótipo. O texto fica por cima, numa área com fundo claro semitransparente que garante contraste AA.
-- Composição tipográfica, de cima para baixo:
-  - "Maria Clara Vinotti" em tamanho grande (40 px no celular), fonte serifada do sistema (`ui-serif, Georgia, serif`), sem fontes externas.
-  - "Parapsicóloga clínica" em itálico, mesma família serifada, 20 px.
-  - h1: "Parapsicologia clínica feita com acolhimento e parceria" (fonte do sistema, 24 px).
-  - Apoio: "Um espaço para olhar para os seus desafios no seu ritmo, entender a sua história e conduzir o seu caminho com mais consciência, online ou em Florianópolis."
-- Ação na base do bloco: pílula principal "Agendar sessão". (Revisão 2: sai o botão redondo do WhatsApp; o WhatsApp continua na barra em pílula e em "Quer conversar antes de marcar?".)
-- Animação de entrada (só como marcação de intenção): os textos aparecem com um fade de 400 ms, em sequência (nome, profissão, título, apoio, ações), uma vez ao abrir a página. Com "reduzir movimento" ativado, tudo aparece sem animação. A animação da imagem fica para a fase visual e não entra no protótipo.
+Estrutura do hero iceberg (<https://maria-clara-vinotti-iceberg.vercel.app>), sem imagem e sem botão. Tudo centralizado, também no computador (a coluna tem no máximo 480 px), nesta ordem:
 
-### 2.2 "Com o que você está chegando hoje?"
+- Menu à vista, no lugar do ícone (só no Início): "Sobre" → `#quem-e` · "Atendimentos" → `atendimento.html` · "Contato" → `#conversar`. Fica fixo no alto durante a rolagem. Dúvidas continua no rodapé.
+- Nome: "Maria Clara Vinotti" (serifa do sistema, 24 px, negrito).
+- Linha: "Parapsicologia clínica do Sistema Grisa."
+- h1: "Abre-se o caminho de uma nova possibilidade." (serifa do sistema, 34 a 44 px conforme a largura).
+- Parágrafo: "Parapsicologia clínica feita com acolhimento e parceria: um espaço para olhar para os seus desafios no seu ritmo, entender a sua história e conduzir o seu caminho com mais consciência, online ou em Florianópolis."
 
-- h2: "Com o que você está chegando hoje?"
-- Apoio: "Escolha o que mais se aproxima de hoje e leia uma resposta. Você pode trocar quando quiser. Sua resposta não é guardada."
+A altura é a do conteúdo, e rola inteiro com a página, sem efeito. Animação de entrada (só como marcação de intenção): os textos aparecem com um fade de 400 ms, em sequência, uma vez ao abrir a página; com "reduzir movimento", aparecem sem animação.
+
+### 2.2 "Como você se sente hoje?"
+
+- h2: "Como você se sente hoje?"
+- Apoio: "Às vezes é difícil dar nome ao que se sente. Estes são alguns motivos que levam pessoas a procurar uma parapsicóloga clínica. Toque no que mais se aproxima de você: não há resposta certa, e a sua escolha não é guardada."
 - Opções em chips (rádios nativos estilizados como chips, num `fieldset` com legenda escondida igual ao título), nenhuma marcada no início, nesta ordem: Sensação de não merecimento · Falta de sentido na vida · Ansiedade · Depressão · Síndrome do pânico · Traumas diversos · Não encontro meu lugar no mundo · Outro motivo · Só estou conhecendo (textos aprovados com a Maria Clara em 24/11; "Não encontro meu lugar no mundo" é rótulo provisório).
 - Ao escolher, aparece abaixo, numa área `aria-live="polite"`, um cartão de resposta com o texto correspondente e duas ações:
   - Link "Ver como funciona": rola até "Como é uma sessão" e leva o foco ao título.
@@ -101,7 +102,7 @@ O 188 (CVV) não aparece nas respostas: fica só no rodapé, como em todas as te
 Substituem o baralho de flash cards: o conteúdo aparece direto. Os textos exatos estão em `site/index.html`. "Ler mais" e "Ver as 8 etapas" abrem no mesmo lugar, com + (fechado) e − (aberto).
 
 - **O que é a parapsicologia clínica?** Texto de abertura e a pergunta "É o mesmo que psicologia?". "Ler mais": o texto da Maria Clara, sem resumir nem corrigir.
-- **Quem é Maria Clara Vinotti.** Foto tratada, em tons de cinza (`site/img/maria-clara.jpg`), e apresentação curta. "Ler mais": o conteúdo da antiga página Sobre, sem reescrever (biografia, "Formação e vínculos", "Como cheguei à parapsicologia" e "Como eu trabalho").
+- **Quem é Maria Clara Vinotti.** Foto tratada, em tons de cinza (`site/img/maria-clara.jpg`), e apresentação curta. "Ler mais": uma citação dela, "Formação" e "Registro e associação".
 - **Como ela pode ajudar.** "Sem prometer milagres, o trabalho busca ajudar você a:" e as três frases da Maria Clara. Link "Ver o atendimento" → `atendimento.html`.
 - **Como é uma sessão.** "Cerca de 1h30, online ou presencial." e os quatro itens, com marcadores. "Ver as 8 etapas" (âncora `#etapas`) abre só o nome de cada etapa; "Ler mais", no fim da lista, completa cada linha com o detalhe. Depois, o parágrafo "Sessão online".
 
@@ -143,7 +144,7 @@ As outras três seções ganham textos novos, na voz da Maria Clara (primeira pe
 
 - Substitui o botão flutuante de WhatsApp.
 - Pílula flutuante centralizada, a 16 px da base, com dois botões: "WhatsApp" (secundário, mostra o aviso) e "Agendar sessão" (principal).
-- Só aparece depois que as ações principais da tela saem de vista (usar IntersectionObserver), para não repetir os mesmos botões nem cobrir os da página. No Início, são as ações do topo e de "Quer conversar antes de marcar?"; nas demais páginas, as ações de cada uma. Aparece e some com fade de 200 ms (sem animação com "reduzir movimento").
+- Só aparece depois que as ações principais da tela saem de vista (usar IntersectionObserver), para não repetir os mesmos botões nem cobrir os da página. No Início, são as ações de "Quer conversar antes de marcar?", e a barra também espera o cabeçalho (2.1) sair de vista; nas demais páginas, as ações de cada uma. Aparece e some com fade de 200 ms (sem animação com "reduzir movimento").
 - Está em todas as páginas da C, exceto no agendamento.
 - O conteúdo e o rodapé têm espaço no fim para não ficarem escondidos atrás dela.
 
@@ -218,7 +219,7 @@ A C tem, em arquivos próprios, `atendimento.html` (âncora `#presencial`), `duv
 
 ## 4. Fidelidade e regras
 
-Valem as regras do `CLAUDE.md`: tons de cinza, uma cor escura para ações principais, nenhuma fonte externa, nenhuma chamada de rede, estado só em memória, alvos de toque de no mínimo 44 px, contraste AA, foco visível e navegação por teclado. A única exceção nova é a fonte serifada do sistema no nome e na profissão do topo (seção 2.1).
+Valem as regras do `CLAUDE.md`: tons de cinza, uma cor escura para ações principais, nenhuma fonte externa, nenhuma chamada de rede, estado só em memória, alvos de toque de no mínimo 44 px, contraste AA, foco visível e navegação por teclado. A única exceção nova é a fonte serifada do sistema no nome e na chamada do cabeçalho do Início (seção 2.1).
 
 ## 5. Criar `site/MUDANCAS.md`
 
@@ -237,7 +238,7 @@ Criar o arquivo da C, no mesmo formato do da B, com o que muda em relação à B
 - [ ] O CVV aparece só no rodapé, como aviso discreto, em todas as telas da A e da C, incluindo os três passos do agendamento. Nenhuma caixa "Em sofrimento intenso?" restante.
 - [ ] A linha "Registro FATECPR · Associada à ABPSIG" aparece no rodapé da A e da C.
 - [ ] Biografia e trajetória substituem os espaços reservados na A.
-- [ ] Topo da C: nome em serifa, "Parapsicóloga clínica" em itálico, h1 e apoio sobre o espaço reservado da imagem, com contraste AA; pílula "Agendar sessão", sem o botão redondo do WhatsApp.
+- [ ] Cabeçalho do Início: menu à vista, nome, linha, h1 em serifa e parágrafo, nesta ordem e centralizados, sem foto, sem ícone de menu e sem botão. "Sobre" e "Contato" levam ao bloco e o foco ao título dele.
 - [ ] Animação de entrada só acontece uma vez e não acontece com "reduzir movimento".
 - [ ] Os 9 chips aparecem na ordem de `site/conteudo-seletor.js`, funcionam com toque e teclado e cada um mostra a resposta certa; nenhuma resposta traz o 188; "Outro motivo" abre o campo com rótulo visível. Cada resposta cabe no cartão a 375 px, sem rolagem interna.
 - [ ] "Ver como funciona" rola até "Como é uma sessão" e leva o foco ao título.

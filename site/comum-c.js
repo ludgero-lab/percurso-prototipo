@@ -35,12 +35,20 @@ window.PercursoC = (function () {
     '<li><a href="' + p.href + '"' + (p.id === pagina ? ' aria-current="page"' : '') + '>' + p.nome + '</a></li>'
   ).join('');
 
-  // Cabeçalho: no Início, só o menu; nas demais, Voltar e menu. Voltar leva à página da C de
-  // onde a pessoa veio, no mesmo ponto (ver voltarParaOrigem); sem origem na C, ao Início.
+  // Cabeçalho: no Início, o menu à vista, com três links (Dúvidas fica no rodapé); nas demais,
+  // Voltar e o ícone de menu. Voltar leva à página da C de onde a pessoa veio, no mesmo ponto
+  // (ver voltarParaOrigem); sem origem na C, ao Início.
   // O agendamento tem o cabeçalho próprio do fluxo, no HTML da página.
-  const CABECALHO =
-    '<header class="cabecalho cabecalho-c' + (pagina === 'inicio' ? '' : ' cabecalho-voltar') + '" id="cabecalho">' +
-      (pagina === 'inicio' ? '' : '<a class="botao-icone botao-redondo" href="./" id="voltar-cabecalho" aria-label="Voltar">' + ICONES.voltar + '</a>') +
+  const CABECALHO = pagina === 'inicio' ?
+    '<header class="cabecalho cabecalho-c cabecalho-inicio" id="cabecalho">' +
+      '<nav aria-label="Principal"><ul class="menu-visivel">' +
+        '<li><a href="#quem-e">Sobre</a></li>' +
+        '<li><a href="atendimento.html">Atendimentos</a></li>' +
+        '<li><a href="#conversar">Contato</a></li>' +
+      '</ul></nav>' +
+    '</header>' :
+    '<header class="cabecalho cabecalho-c cabecalho-voltar" id="cabecalho">' +
+      '<a class="botao-icone botao-redondo" href="./" id="voltar-cabecalho" aria-label="Voltar">' + ICONES.voltar + '</a>' +
       '<button type="button" class="botao-icone botao-redondo" id="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">' + ICONES.menu + '</button>' +
     '</header>';
 
@@ -60,18 +68,20 @@ window.PercursoC = (function () {
       (noAgendamento ? '' : '<p class="rodape-registro">Registro FATECPR · Associada à ABPSIG</p>') +
     '</footer>';
 
-  // Elementos flutuantes e menu (fora do agendamento, que não tem menu nem barra)
+  // Elementos flutuantes (fora do agendamento) e painel do menu (fora também do Início,
+  // que tem o menu à vista)
   const FLUTUANTES = noAgendamento ? '' :
     '<div class="barra-pilula" id="barra-pilula">' +
       '<button type="button" class="botao botao-secundario" data-aviso="whatsapp">WhatsApp</button>' +
       '<a class="botao botao-principal" href="agendar.html">Agendar sessão</a>' +
     '</div>' +
     '<button type="button" class="botao-icone botao-redondo botao-redondo-contorno botao-topo" id="botao-topo" aria-label="Voltar ao topo">' + ICONES.topo + '</button>' +
-    '<div class="menu-fundo" id="menu-fundo" hidden></div>' +
-    '<nav class="menu menu-c" id="menu" tabindex="-1" hidden>' +
-      '<ul>' + listaPaginas() + '</ul>' +
-      '<button type="button" class="botao botao-secundario" id="botao-fechar-menu">Fechar</button>' +
-    '</nav>';
+    (pagina === 'inicio' ? '' :
+      '<div class="menu-fundo" id="menu-fundo" hidden></div>' +
+      '<nav class="menu menu-c" id="menu" tabindex="-1" hidden>' +
+        '<ul>' + listaPaginas() + '</ul>' +
+        '<button type="button" class="botao botao-secundario" id="botao-fechar-menu">Fechar</button>' +
+      '</nav>');
 
   const app = $('.app');
   if (!noAgendamento) app.insertAdjacentHTML('afterbegin', CABECALHO);
@@ -195,10 +205,11 @@ window.PercursoC = (function () {
   // ---------------------------------------------------------------
   // Barra flutuante em pílula: só aparece quando as ações principais da tela
   // (marcadas com data-acoes) estão fora de vista, para não repetir os mesmos
-  // botões nem cobrir os da página. Fade de 200 ms; sem animação com "reduzir movimento".
+  // botões nem cobrir os da página. Espera também sair de vista o que tem data-sem-barra
+  // (o cabeçalho do Início, que não tem botão). Fade de 200 ms; sem animação com "reduzir movimento".
   // ---------------------------------------------------------------
   if (barraPilula) {
-    const acoes = $$('[data-acoes]');
+    const acoes = $$('[data-acoes], [data-sem-barra]');
     if (!('IntersectionObserver' in window) || acoes.length === 0) {
       barraPilula.classList.add('visivel');
     } else {
@@ -261,7 +272,7 @@ window.PercursoC = (function () {
   // volta fechado e a altura guardada por ele cai no lugar errado. Por isso, cada página
   // anota na própria entrada do histórico (history.state, que some com a aba): o bloco que
   // estava à vista, a distância até o começo dele, o que estava aberto e o cartão da vez.
-  // A opção escolhida em "Com o que você está chegando hoje?" e o que foi escrito ali
+  // A opção escolhida em "Como você se sente hoje?" e o que foi escrito ali
   // nunca entram nessa anotação. O agendamento fica de fora: usa history.state para os passos.
   // Uma visita nova começa sem anotação: se há uma, a pessoa está voltando ou recarregou.
   const pontoGuardado = !noAgendamento && history.state && history.state.ponto;
