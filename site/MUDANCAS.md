@@ -10,9 +10,14 @@ A C é um site completo: Início, quiz, páginas internas (Atendimento e Dúvida
 
 ## 0. Revisão de 28/12 (vale sobre o resto deste arquivo e sobre a especificação)
 
-### Terceira rodada de 28/12: menu, links e ajustes do cabeçalho
+### Quarta rodada de 28/12: nome ao lado do menu e convite
 
 Onde houver diferença, a rodada mais recente vale sobre as de baixo.
+
+- **Topo do Início:** nome e linha à esquerda do ícone de menu, na faixa que já ficava fixa; por isso, continuam à vista na rolagem. A linha tem 15 px para caber inteira a 375 px.
+- **Convite no lugar do "Ler mais":** em "O que é" e "Quem é". Aberto, a linha de convite some ("Quer saber mais?" acima de "Recolher" não faria sentido), mas guarda o espaço, para "Recolher" ficar sob o dedo. O "Ler mais" das 8 etapas não mudou.
+
+### Terceira rodada de 28/12: menu, links e ajustes do cabeçalho
 
 - **Menu:** saíram os três links à vista; o ícone voltou, com o mesmo menu em todas as páginas, inclusive no agendamento, que antes não tinha. Ali, "Agendar sessão" leva ao passo 1 sem apagar o que foi preenchido; sair para outra página apaga, como o "Voltar" já fazia.
 - **Painel do menu:** o botão "Fechar" do fim virou um X no alto, no lugar do ícone, porque o fim ficou para os atalhos. As listas rolam e os atalhos ficam sempre à vista.

@@ -126,7 +126,7 @@
   padding: 0;
 }
 
-/* Tudo que abre no mesmo lugar: "Ler mais", "Ver as 8 etapas", "O que é o quiz?".
+/* Tudo que abre no mesmo lugar: "Continue lendo", "Ver as 8 etapas", "O que é o quiz?".
    details/summary ou, nas etapas, um botão com aria-expanded; + fechado, − aberto. */
 .abre > summary,
 .abre-botao {
@@ -154,6 +154,7 @@
 }
 
 .abre > summary::after,
+.convite-acao::after,
 .abre-botao::after {
   content: "+";
   display: grid;
@@ -169,8 +170,54 @@
 }
 
 .abre[open] > summary::after,
+.abre[open] .convite-acao::after,
 .abre-botao[aria-expanded="true"]::after {
   content: "−";
+}
+
+/* Convite: uma linha leve e, abaixo, a ação com o + ; as duas abrem. Aberto, a ação vira
+   "Recolher" no mesmo ponto da tela: a linha some, mas guarda o lugar. */
+.abre-convite > summary {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px 0;
+}
+
+.abre-convite > summary::after {
+  display: none; /* o sinal fica junto da ação */
+}
+
+.abre-convite > summary > span {
+  text-decoration: none;
+}
+
+.convite-linha {
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+.abre-convite[open] .convite-linha {
+  visibility: hidden;
+}
+
+.convite-acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.convite-acao > span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.abre-convite[open] .quando-fechado,
+.abre-convite:not([open]) .quando-aberto {
+  display: none;
 }
 
 .abre-conteudo {
@@ -200,11 +247,31 @@
   justify-content: space-between;
 }
 
-/* Início: só o ícone de menu, numa faixa mais baixa, para o nome subir */
+/* Início: nome e linha à esquerda, ícone de menu à direita, na altura do nome */
 .cabecalho-inicio {
-  min-height: 56px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-left: 20px;
+}
+
+.cabecalho-marca {
+  min-width: 0;
   padding-top: 8px;
-  padding-bottom: 0;
+}
+
+.topo-nome {
+  margin: 0;
+  font-family: var(--serifa);
+  font-size: clamp(1.25rem, 6.4vw, 1.5rem); /* não quebra a partir de 320 px */
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.topo-linha {
+  margin: 0;
+  font-size: 0.9375rem; /* cabe em uma linha a 375 px */
+  line-height: 1.4;
 }
 
 /* ---------- Menu ---------- */
@@ -388,24 +455,12 @@ main > .secao:last-child {
   margin-top: 8px;
 }
 
-/* ---------- 1. Cabeçalho (estrutura do hero iceberg, sem imagem) ---------- */
+/* ---------- 1. Topo: chamada e parágrafo, sem imagem ---------- */
 
 .topo {
-  padding: 0 20px 48px;
+  padding: 32px 20px 48px;
   scroll-margin-top: 0;
   text-align: center;
-}
-
-.topo-nome {
-  margin: 0 0 4px;
-  font-family: var(--serifa);
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.topo-linha {
-  margin: 0 0 32px;
 }
 
 .topo-titulo {

@@ -12,6 +12,8 @@ Todos os textos marcados como **(rascunho)** foram escritos a partir das respost
 
 **Revisão 5 (28/12, decidida):** o ícone de menu volta ao Início, com o mesmo menu em todas as páginas (2.0); nome mais alto e parágrafo à esquerda no cabeçalho (2.1); a resposta do seletor fica sem links (2.2); link com seta para o que leva a outro lugar (4).
 
+**Revisão 6 (28/12, decidida):** no Início, nome e linha ao lado do ícone de menu, à esquerda (2.1); convite no lugar do "Ler mais" em "O que é" e "Quem é" (2.3).
+
 ## 1. Mudanças globais (alternativas A e C)
 
 ### 1.1 CVV discreto, só no rodapé
@@ -81,10 +83,10 @@ Fecha ao escolher um item, ao tocar fora, com Esc e no botão de fechar. O foco 
 
 ### 2.1 Cabeçalho
 
-Estrutura do hero iceberg (<https://maria-clara-vinotti-iceberg.vercel.app>), sem imagem e sem "Agendar sessão". Nome, linha e chamada centralizados, também no computador (a coluna tem no máximo 480 px); parágrafo à esquerda. Nesta ordem:
+Estrutura do hero iceberg (<https://maria-clara-vinotti-iceberg.vercel.app>), sem imagem e sem "Agendar sessão". A mesma composição no celular e no computador (a coluna tem no máximo 480 px). Na primeira linha, à esquerda, o nome e, logo abaixo, a linha; à direita, o ícone de menu, na altura do nome. Essa faixa fica fixa no alto durante a rolagem. Abaixo, a chamada centralizada e o parágrafo à esquerda.
 
 - Nome: "Maria Clara Vinotti" (serifa do sistema, 24 px, negrito).
-- Linha: "Parapsicóloga clínica do Sistema Grisa."
+- Linha: "Parapsicóloga clínica do Sistema Grisa." (15 px; em telas estreitas, quebra em duas)
 - h1: "Abre-se o caminho de uma nova possibilidade." (serifa do sistema, 34 a 44 px conforme a largura).
 - Parágrafo: "Parapsicologia clínica feita com acolhimento e parceria: um espaço para olhar para os seus desafios no seu ritmo, entender a sua história e conduzir o seu caminho com mais consciência, online ou em Florianópolis."
 
@@ -108,10 +110,12 @@ O 188 (CVV) não aparece nas respostas: fica só no rodapé, como em todas as te
 
 ### 2.3 Blocos de texto (2 a 5)
 
-Substituem o baralho de flash cards: o conteúdo aparece direto. Os textos exatos estão em `site/index.html`. "Ler mais" e "Ver as 8 etapas" abrem no mesmo lugar, com + (fechado) e − (aberto).
+Substituem o baralho de flash cards: o conteúdo aparece direto. Os textos exatos estão em `site/index.html`. O que abre no mesmo lugar usa + (fechado) e − (aberto).
 
-- **O que é a parapsicologia clínica?** Texto de abertura e a pergunta "É o mesmo que psicologia?". "Ler mais": o texto da Maria Clara, sem resumir nem corrigir.
-- **Quem é Maria Clara Vinotti.** Foto tratada, em tons de cinza (`site/img/maria-clara.jpg`), e apresentação curta. "Ler mais": uma citação dela, "Formação" e "Registro e associação".
+**Convite:** em "O que é" e "Quem é", uma linha leve e, abaixo, a ação em destaque; as duas abrem o conteúdo com um toque. Aberto, a linha some e a ação vira "Recolher", no mesmo ponto da tela.
+
+- **O que é a parapsicologia clínica?** Texto de abertura e a pergunta "É o mesmo que psicologia?". Convite "Quer saber mais?" / "Continue lendo, nas palavras da Maria Clara": o texto da Maria Clara, sem resumir nem corrigir.
+- **Quem é Maria Clara Vinotti.** Foto tratada, em tons de cinza (`site/img/maria-clara.jpg`), e apresentação curta. Convite "Quer conhecer melhor a Maria Clara?" / "Continue lendo": uma citação dela, "Formação" e "Registro e associação".
 - **Como ela pode ajudar.** "Sem prometer milagres, o trabalho busca ajudar você a:" e as três frases da Maria Clara. Link "Ver o atendimento" → `atendimento.html`.
 - **Como é uma sessão.** "Cerca de 1h30, online ou presencial." e os quatro itens, com marcadores. "Ver as 8 etapas" (âncora `#etapas`) abre só o nome de cada etapa; "Ler mais", no fim da lista, completa cada linha com o detalhe. Depois, o parágrafo "Sessão online".
 
@@ -249,12 +253,12 @@ Criar o arquivo da C, no mesmo formato do da B, com o que muda em relação à B
 - [ ] O CVV aparece só no rodapé, como aviso discreto, em todas as telas da A e da C, incluindo os três passos do agendamento. Nenhuma caixa "Em sofrimento intenso?" restante.
 - [ ] A linha "Registro FATECPR · Associada à ABPSIG" aparece no rodapé da A e da C.
 - [ ] Biografia e trajetória substituem os espaços reservados na A.
-- [ ] Cabeçalho do Início: nome, linha e h1 em serifa centralizados e parágrafo à esquerda, sem foto e sem "Agendar sessão".
+- [ ] Cabeçalho do Início: nome e linha à esquerda, ícone de menu à direita, h1 em serifa centralizado e parágrafo à esquerda, sem foto e sem "Agendar sessão".
 - [ ] O mesmo menu em todas as páginas; cada item leva ao bloco ou à página certa; fecha ao escolher, ao tocar fora e com Esc.
 - [ ] Animação de entrada só acontece uma vez e não acontece com "reduzir movimento".
 - [ ] Os 9 chips aparecem na ordem de `site/conteudo-seletor.js`, funcionam com toque e teclado e cada um mostra a resposta certa; nenhuma resposta traz o 188; "Outro motivo" abre o campo com rótulo visível. Cada resposta cabe no cartão a 375 px, sem rolagem interna.
 - [ ] "Aqui você pode falar à vontade": quatro cartões, o próximo à mostra na borda, "Cartão X de 4", setas com nome acessível, e arrastar com o dedo, o mouse e o teclado.
-- [ ] "Ler mais" e "Ver as 8 etapas" abrem no mesmo lugar, com toque e teclado.
+- [ ] Os convites e "Ver as 8 etapas" abrem e recolhem no mesmo lugar, com toque e teclado.
 - [ ] Voltar de outra página devolve ao mesmo bloco, com o mesmo cartão e o que estava aberto.
 - [ ] Baralho do quiz alinhado na vertical, sem sombra, com hierarquia tonal (cada cartão de trás mais escuro) e troca para o lado, evidente e suave.
 - [ ] Os links dos cartões, das seções e do menu levam às páginas certas da C; só o canal no YouTube sai da C.

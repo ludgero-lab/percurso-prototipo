@@ -49,14 +49,19 @@ window.PercursoC = (function () {
     '<li><a href="' + p.href + '"' + (p.id === pagina ? ' aria-current="page"' : '') + '>' + p.nome + '</a></li>'
   ).join('');
 
-  // Cabeçalho: no Início, só o ícone de menu; nas demais, Voltar e o ícone. Voltar leva à página
+  // Cabeçalho: no Início, o nome, a linha e o ícone de menu; nas demais, Voltar e o ícone. Voltar leva à página
   // da C de onde a pessoa veio, no mesmo ponto (ver voltarParaOrigem); sem origem na C, ao Início.
   // O agendamento tem o cabeçalho próprio do fluxo, no HTML da página, e recebe só o ícone.
   const BOTAO_MENU =
     '<button type="button" class="botao-icone botao-redondo" id="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">' + ICONES.menu + '</button>';
   const CABECALHO =
     '<header class="cabecalho cabecalho-c' + (pagina === 'inicio' ? ' cabecalho-inicio' : ' cabecalho-voltar') + '" id="cabecalho">' +
-      (pagina === 'inicio' ? '' : '<a class="botao-icone botao-redondo" href="./" id="voltar-cabecalho" aria-label="Voltar">' + ICONES.voltar + '</a>') +
+      (pagina === 'inicio' ?
+        '<div class="cabecalho-marca">' +
+          '<p class="topo-nome entrada" style="--ordem: 0">Maria Clara Vinotti</p>' +
+          '<p class="topo-linha entrada" style="--ordem: 1">Parapsicóloga clínica do Sistema Grisa.</p>' +
+        '</div>' :
+        '<a class="botao-icone botao-redondo" href="./" id="voltar-cabecalho" aria-label="Voltar">' + ICONES.voltar + '</a>') +
       BOTAO_MENU +
     '</header>';
 
@@ -181,6 +186,7 @@ window.PercursoC = (function () {
   function abrirMenu() {
     menu.hidden = false;
     menuFundo.hidden = false;
+    $('.menu-listas').scrollTop = 0; // abre sempre do começo
     botaoMenu.setAttribute('aria-expanded', 'true');
     document.body.classList.add('menu-aberto');
     fundoInerte.forEach((el) => { if (el) el.inert = true; });
