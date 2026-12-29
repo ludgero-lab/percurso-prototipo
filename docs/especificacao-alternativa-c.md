@@ -18,7 +18,7 @@ Todos os textos marcados como **(rascunho)** foram escritos a partir das respost
 
 **Revisão 8 (29/12, decidida):** novo convite em "Quem é"; "Como ela pode ajudar" vira três itens que abrem no lugar; "Como é uma sessão" troca os quatro tópicos por uma frase, e as 8 etapas viram uma linha do tempo com a descrição sempre à vista (2.3).
 
-**Revisão 9 (29/12, decidida):** no convite do quiz, "O que é o quiz?" centralizado, com novo texto, e a nota sobre as respostas abaixo do box (2.4).
+**Revisão 9 (29/12, decidida):** no convite do quiz, "O que é o quiz?" centralizado, com novo texto, e a nota sobre as respostas abaixo do box (2.4); os mesmos textos na abertura do quiz (3.1).
 
 ## 1. Mudanças globais (alternativas A e C)
 
@@ -177,8 +177,8 @@ Página própria da C: `site/quiz.html`, com o mesmo cabeçalho, rodapé e barra
 ### 3.1 Abertura
 
 - h1: "Quiz de autoconhecimento"
-- Texto: "São 6 perguntas rápidas sobre os sentimentos que costumam estar por baixo dos desafios que trouxeram você até aqui. Não existe resposta certa, e não é um diagnóstico: é um convite para olhar para a sua história com mais atenção. Nada é guardado sem a sua permissão."
-- Pílula "Começar". Apoio: "Leva cerca de 2 minutos."
+- Texto: "São 6 perguntas rápidas sobre os sentimentos que costumam estar por baixo dos desafios que trouxeram você até aqui." / "É uma atividade leve, com alguns conceitos sobre autoconhecimento, para você olhar com carinho para a sua história. Não existe resposta certa, e não é um diagnóstico."
+- Pílula "Começar". Apoio: "Leva cerca de 2 minutos." Nota pequena, como no Início: "Suas respostas só são guardadas se você permitir."
 
 ### 3.2 Perguntas em baralho
 

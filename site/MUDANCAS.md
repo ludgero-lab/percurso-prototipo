@@ -17,7 +17,7 @@ Onde houver diferença, a rodada mais recente vale sobre as de baixo.
 - **Convites:** em "Quem é", "Quer conhecer essa história?". A especificação desta rodada citava o sinal +, mas a seta tinha sido pedida logo antes; ficou a seta.
 - **Como ela pode ajudar:** botões com `aria-expanded`, e não `details`, para abrir um por vez em qualquer navegador. A volta de outra página devolve o item que estava aberto, ou nenhum (`comum-c.js`).
 - **8 etapas:** saíram "Cada pessoa segue no seu ritmo." e o "Ler mais". Os números são decorativos: o leitor de tela já anuncia a posição na lista.
-- **Convite do quiz:** novo texto em "O que é o quiz?"; o aviso sobre as respostas saiu dali e virou nota abaixo do box, sempre à vista. A abertura de `quiz.html` não mudou e ainda diz "Nada é guardado sem a sua permissão".
+- **Convite do quiz:** novo texto em "O que é o quiz?"; o aviso sobre as respostas saiu dali e virou nota abaixo do box, sempre à vista. A abertura de `quiz.html` ganhou os mesmos textos e manteve "Não existe resposta certa".
 
 ### Quinta rodada de 28/12: um cartão a menos e seta no convite
 
