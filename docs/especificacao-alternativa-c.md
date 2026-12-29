@@ -10,6 +10,8 @@ Todos os textos marcados como **(rascunho)** foram escritos a partir das respost
 
 **Revisão 4 (28/12, decidida):** cabeçalho do Início na estrutura do hero iceberg, com menu à vista, sem foto e sem botão (2.1); novos textos em "Quem é Maria Clara Vinotti" (2.3) e no seletor (2.2). Os textos novos são propostas aprovadas, ainda a validar com a Maria Clara.
 
+**Revisão 5 (28/12, decidida):** o ícone de menu volta ao Início, com o mesmo menu em todas as páginas (2.0); nome mais alto e parágrafo à esquerda no cabeçalho (2.1); a resposta do seletor fica sem links (2.2); link com seta para o que leva a outro lugar (4).
+
 ## 1. Mudanças globais (alternativas A e C)
 
 ### 1.1 CVV discreto, só no rodapé
@@ -47,7 +49,7 @@ Substituir os espaços reservados:
 
 | Ordem | Bloco |
 |---|---|
-| 1 | Cabeçalho: menu à vista, nome, linha, chamada e parágrafo (2.1) |
+| 1 | Cabeçalho: ícone de menu (2.0), nome, linha, chamada e parágrafo (2.1) |
 | 2 | "O que é a parapsicologia clínica?" (2.3) |
 | 3 | "Quem é Maria Clara Vinotti" (2.3) |
 | 4 | "Como ela pode ajudar" (2.3) |
@@ -63,17 +65,26 @@ Substituir os espaços reservados:
 
 Uma faixa cinza separa um bloco do outro. Não há encaixe na rolagem vertical.
 
-O Início tem o menu à vista (2.1), no lugar do ícone; as demais páginas continuam com o ícone. O menu do ícone e o rodapé levam às páginas da própria C (seção 3A): Início, `atendimento.html` e `duvidas.html`.
+O rodapé leva às páginas da própria C (seção 3A): Início, `atendimento.html` e `duvidas.html`.
 
 "Agendar sessão" leva ao agendamento da C (`agendar.html`) e, no Início, aparece só na barra em pílula e em "Quer conversar antes de marcar?". "Ver rota" leva a `atendimento.html#presencial`. Usar sempre "Agendar sessão" (não "Agendar uma sessão").
 
+### 2.0 Menu
+
+Ícone de menu no canto superior direito de todas as páginas, com o mesmo menu:
+
+- **Nesta página:** O que é (`#o-que-e`) · Quem é Maria Clara (`#quem-e`) · Como ela pode ajudar (`#como-ajuda`) · Como é uma sessão (`#sessao`) · Como você se sente (`#chegando`) · Quiz (`#quiz`) · Avaliações (`#avaliacoes`) · Canal no YouTube (`#youtube`) · Contato (`#conversar`). Fora do Início, apontam para `index.html#…`.
+- **Páginas:** Início · Atendimento · Dúvidas.
+- **Atalhos**, em destaque no fim e sempre à vista: "Agendar sessão" (principal) e "WhatsApp" (secundário, mostra o aviso).
+
+Fecha ao escolher um item, ao tocar fora, com Esc e no botão de fechar. O foco vai ao título do bloco escolhido.
+
 ### 2.1 Cabeçalho
 
-Estrutura do hero iceberg (<https://maria-clara-vinotti-iceberg.vercel.app>), sem imagem e sem botão. Tudo centralizado, também no computador (a coluna tem no máximo 480 px), nesta ordem:
+Estrutura do hero iceberg (<https://maria-clara-vinotti-iceberg.vercel.app>), sem imagem e sem "Agendar sessão". Nome, linha e chamada centralizados, também no computador (a coluna tem no máximo 480 px); parágrafo à esquerda. Nesta ordem:
 
-- Menu à vista, no lugar do ícone (só no Início): "Sobre" → `#quem-e` · "Atendimentos" → `atendimento.html` · "Contato" → `#conversar`. Fica fixo no alto durante a rolagem. Dúvidas continua no rodapé.
 - Nome: "Maria Clara Vinotti" (serifa do sistema, 24 px, negrito).
-- Linha: "Parapsicologia clínica do Sistema Grisa."
+- Linha: "Parapsicóloga clínica do Sistema Grisa."
 - h1: "Abre-se o caminho de uma nova possibilidade." (serifa do sistema, 34 a 44 px conforme a largura).
 - Parágrafo: "Parapsicologia clínica feita com acolhimento e parceria: um espaço para olhar para os seus desafios no seu ritmo, entender a sua história e conduzir o seu caminho com mais consciência, online ou em Florianópolis."
 
@@ -84,9 +95,7 @@ A altura é a do conteúdo, e rola inteiro com a página, sem efeito. Animação
 - h2: "Como você se sente hoje?"
 - Apoio: "Às vezes é difícil dar nome ao que se sente. Estes são alguns motivos que levam pessoas a procurar uma parapsicóloga clínica. Toque no que mais se aproxima de você: não há resposta certa, e a sua escolha não é guardada."
 - Opções em chips (rádios nativos estilizados como chips, num `fieldset` com legenda escondida igual ao título), nenhuma marcada no início, nesta ordem: Sensação de não merecimento · Falta de sentido na vida · Ansiedade · Depressão · Síndrome do pânico · Traumas diversos · Não encontro meu lugar no mundo · Outro motivo · Só estou conhecendo (textos aprovados com a Maria Clara em 24/11; "Não encontro meu lugar no mundo" é rótulo provisório).
-- Ao escolher, aparece abaixo, numa área `aria-live="polite"`, um cartão de resposta com o texto correspondente e duas ações:
-  - Link "Ver como funciona": rola até "Como é uma sessão" e leva o foco ao título.
-  - Link "Fazer o quiz de autoconhecimento": abre o quiz.
+- Ao escolher, aparece abaixo, numa área `aria-live="polite"`, um cartão com o texto correspondente, sem links.
 - Trocar de opção troca o texto da resposta.
 
 **Respostas:** os rótulos e os textos de cada opção ficam em `site/conteudo-seletor.js`, única fonte desses textos (id, rótulo, texto, campo opcional e status). Os textos são da Maria Clara, com corte e ajuste de concordância apenas: não reescrever nem completar. Registro combinado com ela: nada em primeira pessoa do singular e nenhuma concordância que presuma o gênero de quem lê. "Só estou conhecendo" mantém o texto de antes, ainda em rascunho.
@@ -215,11 +224,13 @@ A C tem, em arquivos próprios, `atendimento.html` (âncora `#presencial`), `duv
 
 - **Conteúdo e textos:** os da especificação da A, com as mudanças globais da seção 1. Duas exceções: Atendimento tem só horários (com o aviso do fuso), endereço com mapa e rota, e o pacote de 5 sessões; em Dúvidas, "O que é parapsicologia clínica?" traz o texto completo da Maria Clara, com a grafia revista, seguido de duas dúvidas novas com o texto "Mais dúvidas" dela: "Como o Sistema Grisa vê a pessoa?" e "E os fenômenos paranormais?", títulos provisórios (ver `site/MUDANCAS.md`). Retorno de 24/11: "ao lado de todas as ciências", e não "para além"; na dúvida sobre precognição, "uma previsão ruim é um anteprojeto, e não um projeto pronto: é possível trabalhar sobre ela."
 - **Linha visual e usabilidade:** as mesmas do Início e do quiz: cabeçalho com Voltar (volta à página e ao ponto de onde a pessoa veio; sem origem na C, ao Início) e menu redondos, menu com a página atual, título da página como o do quiz, seções em cartões arredondados, Dúvidas em cartões que abrem, ações finais em cartão de destaque, barra em pílula (2.6), voltar ao topo (2.7) e o mesmo rodapé.
-- **Agendamento:** mesmo comportamento da A, com a linha visual da C (progresso em pílula, calendário num cartão, dias e horários em pílula, bloco do passo 1 flutuante). Sem menu, sem barra em pílula e com o rodapé curto. "Voltar" no passo 1 devolve à página da C de onde a pessoa veio, no mesmo ponto em que ela estava; "Voltar ao início" leva ao Início da C. A lógica do agendamento é a mesma da A (`agendamento.js`).
+- **Agendamento:** mesmo comportamento da A, com a linha visual da C (progresso em pílula, calendário num cartão, dias e horários em pílula, bloco do passo 1 flutuante). Com o ícone de menu (2.0), sem barra em pílula e com o rodapé curto. "Voltar" no passo 1 devolve à página da C de onde a pessoa veio, no mesmo ponto em que ela estava; "Voltar ao início" leva ao Início da C. A lógica do agendamento é a mesma da A (`agendamento.js`).
 
 ## 4. Fidelidade e regras
 
 Valem as regras do `CLAUDE.md`: tons de cinza, uma cor escura para ações principais, nenhuma fonte externa, nenhuma chamada de rede, estado só em memória, alvos de toque de no mínimo 44 px, contraste AA, foco visível e navegação por teclado. A única exceção nova é a fonte serifada do sistema no nome e na chamada do cabeçalho do Início (seção 2.1).
+
+**Link com seta:** link de texto que leva a outro lugar não tem sublinhado e termina com uma seta fina. O padrão está no `CLAUDE.md`. Usado em "Ver o atendimento", "Ver rota", "Ver as 8 etapas" de Dúvidas (leva ao Início) e "Prefere conversar antes? WhatsApp", no agendamento.
 
 ## 5. Criar `site/MUDANCAS.md`
 
@@ -238,10 +249,10 @@ Criar o arquivo da C, no mesmo formato do da B, com o que muda em relação à B
 - [ ] O CVV aparece só no rodapé, como aviso discreto, em todas as telas da A e da C, incluindo os três passos do agendamento. Nenhuma caixa "Em sofrimento intenso?" restante.
 - [ ] A linha "Registro FATECPR · Associada à ABPSIG" aparece no rodapé da A e da C.
 - [ ] Biografia e trajetória substituem os espaços reservados na A.
-- [ ] Cabeçalho do Início: menu à vista, nome, linha, h1 em serifa e parágrafo, nesta ordem e centralizados, sem foto, sem ícone de menu e sem botão. "Sobre" e "Contato" levam ao bloco e o foco ao título dele.
+- [ ] Cabeçalho do Início: nome, linha e h1 em serifa centralizados e parágrafo à esquerda, sem foto e sem "Agendar sessão".
+- [ ] O mesmo menu em todas as páginas; cada item leva ao bloco ou à página certa; fecha ao escolher, ao tocar fora e com Esc.
 - [ ] Animação de entrada só acontece uma vez e não acontece com "reduzir movimento".
 - [ ] Os 9 chips aparecem na ordem de `site/conteudo-seletor.js`, funcionam com toque e teclado e cada um mostra a resposta certa; nenhuma resposta traz o 188; "Outro motivo" abre o campo com rótulo visível. Cada resposta cabe no cartão a 375 px, sem rolagem interna.
-- [ ] "Ver como funciona" rola até "Como é uma sessão" e leva o foco ao título.
 - [ ] "Aqui você pode falar à vontade": quatro cartões, o próximo à mostra na borda, "Cartão X de 4", setas com nome acessível, e arrastar com o dedo, o mouse e o teclado.
 - [ ] "Ler mais" e "Ver as 8 etapas" abrem no mesmo lugar, com toque e teclado.
 - [ ] Voltar de outra página devolve ao mesmo bloco, com o mesmo cartão e o que estava aberto.

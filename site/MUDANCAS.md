@@ -10,9 +10,18 @@ A C é um site completo: Início, quiz, páginas internas (Atendimento e Dúvida
 
 ## 0. Revisão de 28/12 (vale sobre o resto deste arquivo e sobre a especificação)
 
-### Segunda rodada de 28/12: cabeçalho, "Quem é" e seletor
+### Terceira rodada de 28/12: menu, links e ajustes do cabeçalho
 
-Onde houver diferença, vale sobre a primeira rodada, logo abaixo.
+Onde houver diferença, a rodada mais recente vale sobre as de baixo.
+
+- **Menu:** saíram os três links à vista; o ícone voltou, com o mesmo menu em todas as páginas, inclusive no agendamento, que antes não tinha. Ali, "Agendar sessão" leva ao passo 1 sem apagar o que foi preenchido; sair para outra página apaga, como o "Voltar" já fazia.
+- **Painel do menu:** o botão "Fechar" do fim virou um X no alto, no lugar do ícone, porque o fim ficou para os atalhos. As listas rolam e os atalhos ficam sempre à vista.
+- **"Nesta página"** aparece com esse nome também nas páginas internas, embora leve ao Início. Observar no teste se confunde.
+- **Cabeçalho do Início:** nome mais alto; "Parapsicóloga clínica do Sistema Grisa."; parágrafo à esquerda.
+- **Seletor:** a resposta ficou sem "Ver como funciona" e "Fazer o quiz de autoconhecimento". O quiz continua com o bloco próprio e no menu.
+- **Link com seta (`.link-seta`):** padrão no `CLAUDE.md`. "Ver as 8 etapas" de Dúvidas tem seta porque leva ao Início; o do Início abre no lugar e não mudou.
+
+### Segunda rodada de 28/12: cabeçalho, "Quem é" e seletor
 
 - **Cabeçalho do Início:** estrutura do hero iceberg, sem foto, sem moldura e sem "Agendar sessão". Menu à vista (Sobre, Atendimentos, Contato) no lugar do ícone, só no Início; Dúvidas fica no rodapé. O menu continua fixo no alto na rolagem, como o ícone era. A altura passou a ser a do conteúdo: sem a foto, a tela cheia deixaria um vazio.
 - **Efeito de recolher na rolagem:** já não existia no código, só num comentário, que saiu.
@@ -159,7 +168,7 @@ A C segue a referência de estrutura e cartões em tons de cinza, para que a fas
 | `agendar.html` | Agendamento (passos `#/1`, `#/2`, `#/3`) |
 | `estilo-c.css` | Só o que muda em relação a `../estilo.css`, em ordem: tokens, componentes, moldura, Início, páginas internas, agendamento, baralho, quiz, movimento |
 | `comum-c.js` | Moldura da página (cabeçalho, menu, rodapé, barra, voltar ao topo, aviso) e o componente de baralho |
-| `conteudo-seletor.js` | Rótulos e textos do seletor "Com o que você está chegando hoje?" (única fonte desses textos) |
+| `conteudo-seletor.js` | Rótulos e textos do seletor "Como você se sente hoje?" (única fonte desses textos) |
 | `inicio-c.js` | Monta o seletor a partir de `conteudo-seletor.js` e controla as 8 etapas e os cartões lado a lado |
 | `quiz-c.js` | Perguntas, resultado, e-mail simulado e "Refazer o quiz" |
 | `agendar-c.js` | Navegação entre os passos do agendamento (a lógica está em `../agendamento.js`) |

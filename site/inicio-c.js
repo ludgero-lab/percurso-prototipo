@@ -43,10 +43,6 @@
           '<textarea id="motivo-busca" rows="3" autocomplete="off" aria-describedby="aviso-motivo"></textarea>' +
           '<button type="button" class="botao botao-secundario" data-aviso="whatsapp">Conversar no WhatsApp</button>' +
         '</div>' +
-        '<div class="resposta-acoes">' +
-          '<a class="link" href="#sessao" id="ver-como-funciona">Ver como funciona</a>' +
-          '<a class="link" href="quiz.html">Fazer o quiz de autoconhecimento</a>' +
-        '</div>' +
       '</div>';
     textoResposta = $('#texto-sentimento');
     campo = $('#campo-outros');
@@ -73,14 +69,6 @@
     const deslocar = Math.min(caixa.bottom - limiteBaixo, caixa.top - 96);
     if (deslocar > 0) window.scrollBy({ top: deslocar, behavior: comportamentoRolagem() });
   }
-
-  // "Ver como funciona": rola até "Como é uma sessão" e leva o foco ao título
-  areaResposta.addEventListener('click', (evento) => {
-    if (!evento.target.closest('#ver-como-funciona')) return;
-    evento.preventDefault();
-    $('#sessao').scrollIntoView({ behavior: comportamentoRolagem(), block: 'start' });
-    $('#titulo-sessao').focus({ preventScroll: true });
-  });
 
   // ---------------------------------------------------------------
   // As 8 etapas: "Ler mais" completa cada linha com o detalhe, no mesmo lugar

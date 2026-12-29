@@ -25,8 +25,22 @@ window.PercursoC = (function () {
     { id: 'atendimento', href: 'atendimento.html', nome: 'Atendimento' },
     { id: 'duvidas', href: 'duvidas.html', nome: 'Dúvidas' }
   ];
+  // Blocos do Início que entram no menu ("Nesta página")
+  const BLOCOS_MENU = [
+    ['o-que-e', 'O que é'],
+    ['quem-e', 'Quem é Maria Clara'],
+    ['como-ajuda', 'Como ela pode ajudar'],
+    ['sessao', 'Como é uma sessão'],
+    ['chegando', 'Como você se sente'],
+    ['quiz', 'Quiz'],
+    ['avaliacoes', 'Avaliações'],
+    ['youtube', 'Canal no YouTube'],
+    ['conversar', 'Contato']
+  ];
   const ICONES = {
     menu: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>',
+    fechar: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>',
+    seta: '<svg class="seta" viewBox="0 0 20 12" width="20" height="12" aria-hidden="true" focusable="false"><path d="M1 6h18M14 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
     voltar: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
     topo: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'
   };
@@ -35,22 +49,36 @@ window.PercursoC = (function () {
     '<li><a href="' + p.href + '"' + (p.id === pagina ? ' aria-current="page"' : '') + '>' + p.nome + '</a></li>'
   ).join('');
 
-  // Cabeçalho: no Início, o menu à vista, com três links (Dúvidas fica no rodapé); nas demais,
-  // Voltar e o ícone de menu. Voltar leva à página da C de onde a pessoa veio, no mesmo ponto
-  // (ver voltarParaOrigem); sem origem na C, ao Início.
-  // O agendamento tem o cabeçalho próprio do fluxo, no HTML da página.
-  const CABECALHO = pagina === 'inicio' ?
-    '<header class="cabecalho cabecalho-c cabecalho-inicio" id="cabecalho">' +
-      '<nav aria-label="Principal"><ul class="menu-visivel">' +
-        '<li><a href="#quem-e">Sobre</a></li>' +
-        '<li><a href="atendimento.html">Atendimentos</a></li>' +
-        '<li><a href="#conversar">Contato</a></li>' +
-      '</ul></nav>' +
-    '</header>' :
-    '<header class="cabecalho cabecalho-c cabecalho-voltar" id="cabecalho">' +
-      '<a class="botao-icone botao-redondo" href="./" id="voltar-cabecalho" aria-label="Voltar">' + ICONES.voltar + '</a>' +
-      '<button type="button" class="botao-icone botao-redondo" id="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">' + ICONES.menu + '</button>' +
+  // Cabeçalho: no Início, só o ícone de menu; nas demais, Voltar e o ícone. Voltar leva à página
+  // da C de onde a pessoa veio, no mesmo ponto (ver voltarParaOrigem); sem origem na C, ao Início.
+  // O agendamento tem o cabeçalho próprio do fluxo, no HTML da página, e recebe só o ícone.
+  const BOTAO_MENU =
+    '<button type="button" class="botao-icone botao-redondo" id="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">' + ICONES.menu + '</button>';
+  const CABECALHO =
+    '<header class="cabecalho cabecalho-c' + (pagina === 'inicio' ? ' cabecalho-inicio' : ' cabecalho-voltar') + '" id="cabecalho">' +
+      (pagina === 'inicio' ? '' : '<a class="botao-icone botao-redondo" href="./" id="voltar-cabecalho" aria-label="Voltar">' + ICONES.voltar + '</a>') +
+      BOTAO_MENU +
     '</header>';
+
+  // Menu, igual em todas as páginas: blocos do Início, páginas e, no fim, os atalhos.
+  // No agendamento, "Agendar sessão" leva ao passo 1 sem perder o que já foi preenchido.
+  const MENU =
+    '<div class="menu-fundo" id="menu-fundo" hidden></div>' +
+    '<nav class="menu menu-c" id="menu" aria-label="Menu" tabindex="-1" hidden>' +
+      '<button type="button" class="botao-icone botao-redondo" id="botao-fechar-menu" aria-label="Fechar menu">' + ICONES.fechar + '</button>' +
+      '<div class="menu-listas">' +
+        '<p class="menu-grupo" id="menu-grupo-blocos">Nesta página</p>' +
+        '<ul class="menu-blocos" aria-labelledby="menu-grupo-blocos">' +
+          BLOCOS_MENU.map(([id, nome]) => '<li><a href="' + (pagina === 'inicio' ? '' : 'index.html') + '#' + id + '">' + nome + '</a></li>').join('') +
+        '</ul>' +
+        '<p class="menu-grupo" id="menu-grupo-paginas">Páginas</p>' +
+        '<ul aria-labelledby="menu-grupo-paginas">' + listaPaginas() + '</ul>' +
+      '</div>' +
+      '<div class="menu-atalhos">' +
+        '<a class="botao botao-principal" href="' + (noAgendamento ? '#/1' : 'agendar.html') + '">Agendar sessão</a>' +
+        '<button type="button" class="botao botao-secundario" data-aviso="whatsapp">WhatsApp</button>' +
+      '</div>' +
+    '</nav>';
 
   // Rodapé: completo nas páginas; curto no agendamento (só o aviso do CVV e a linha legal)
   const RODAPE =
@@ -68,26 +96,23 @@ window.PercursoC = (function () {
       (noAgendamento ? '' : '<p class="rodape-registro">Registro FATECPR · Associada à ABPSIG</p>') +
     '</footer>';
 
-  // Elementos flutuantes (fora do agendamento) e painel do menu (fora também do Início,
-  // que tem o menu à vista)
+  // Elementos flutuantes (fora do agendamento)
   const FLUTUANTES = noAgendamento ? '' :
     '<div class="barra-pilula" id="barra-pilula">' +
       '<button type="button" class="botao botao-secundario" data-aviso="whatsapp">WhatsApp</button>' +
       '<a class="botao botao-principal" href="agendar.html">Agendar sessão</a>' +
     '</div>' +
-    '<button type="button" class="botao-icone botao-redondo botao-redondo-contorno botao-topo" id="botao-topo" aria-label="Voltar ao topo">' + ICONES.topo + '</button>' +
-    (pagina === 'inicio' ? '' :
-      '<div class="menu-fundo" id="menu-fundo" hidden></div>' +
-      '<nav class="menu menu-c" id="menu" tabindex="-1" hidden>' +
-        '<ul>' + listaPaginas() + '</ul>' +
-        '<button type="button" class="botao botao-secundario" id="botao-fechar-menu">Fechar</button>' +
-      '</nav>');
+    '<button type="button" class="botao-icone botao-redondo botao-redondo-contorno botao-topo" id="botao-topo" aria-label="Voltar ao topo">' + ICONES.topo + '</button>';
 
   const app = $('.app');
-  if (!noAgendamento) app.insertAdjacentHTML('afterbegin', CABECALHO);
+  if (noAgendamento) $('.fluxo-topo').insertAdjacentHTML('beforeend', BOTAO_MENU);
+  else app.insertAdjacentHTML('afterbegin', CABECALHO);
   app.insertAdjacentHTML('beforeend', RODAPE);
-  document.body.insertAdjacentHTML('beforeend', FLUTUANTES +
+  document.body.insertAdjacentHTML('beforeend', FLUTUANTES + MENU +
     '<div class="aviso" id="aviso" role="status" aria-live="polite"></div>');
+
+  // Link que leva a outro lugar (.link-seta): a seta, decorativa, entra aqui, num lugar só
+  $$('.link-seta').forEach((el) => el.insertAdjacentHTML('beforeend', ICONES.seta));
 
   // ---------------------------------------------------------------
   // Avisos das interações simuladas (mesmos textos da alternativa A)
@@ -118,7 +143,7 @@ window.PercursoC = (function () {
     const gatilho = evento.target.closest('[data-aviso]');
     if (!gatilho) return;
     evento.preventDefault();
-    if (menu && !menu.hidden) fecharMenu(true);
+    if (!menu.hidden) fecharMenu(true);
     const texto = AVISOS[gatilho.dataset.aviso];
     if (texto) mostrarAviso(texto);
   });
@@ -151,7 +176,7 @@ window.PercursoC = (function () {
   const menuFundo = $('#menu-fundo');
   const barraPilula = $('#barra-pilula');
   const botaoTopo = $('#botao-topo');
-  const fundoInerte = [$('#cabecalho'), $('#conteudo-principal'), $('#rodape'), barraPilula, botaoTopo];
+  const fundoInerte = [$('.cabecalho'), $('#conteudo-principal'), $('#rodape'), barraPilula, botaoTopo];
 
   function abrirMenu() {
     menu.hidden = false;
@@ -172,35 +197,37 @@ window.PercursoC = (function () {
     if (devolverFoco) botaoMenu.focus();
   }
 
-  if (menu) {
-    botaoMenu.addEventListener('click', abrirMenu);
-    $('#botao-fechar-menu').addEventListener('click', () => fecharMenu(true));
-    menuFundo.addEventListener('click', () => fecharMenu(true));
-    menu.addEventListener('click', (evento) => {
-      if (evento.target.closest('a')) fecharMenu(false);
-    });
+  botaoMenu.addEventListener('click', abrirMenu);
+  $('#botao-fechar-menu').addEventListener('click', () => fecharMenu(true));
+  menuFundo.addEventListener('click', () => fecharMenu(true));
+  menu.addEventListener('click', (evento) => {
+    const item = evento.target.closest('a');
+    if (!item) return;
+    fecharMenu(false);
+    // Mesmo bloco de antes: não há hashchange, então o foco é levado daqui
+    if (item.hash && item.hash === location.hash && item.pathname === location.pathname) setTimeout(focarAncora, 0);
+  });
 
-    document.addEventListener('keydown', (evento) => {
-      if (menu.hidden) return;
-      if (evento.key === 'Escape') {
+  document.addEventListener('keydown', (evento) => {
+    if (menu.hidden) return;
+    if (evento.key === 'Escape') {
+      evento.preventDefault();
+      fecharMenu(true);
+      return;
+    }
+    if (evento.key === 'Tab') {
+      const focaveis = $$('a, button', menu);
+      const primeiro = focaveis[0];
+      const ultimo = focaveis[focaveis.length - 1];
+      if (evento.shiftKey && (document.activeElement === primeiro || document.activeElement === menu)) {
         evento.preventDefault();
-        fecharMenu(true);
-        return;
+        ultimo.focus();
+      } else if (!evento.shiftKey && document.activeElement === ultimo) {
+        evento.preventDefault();
+        primeiro.focus();
       }
-      if (evento.key === 'Tab') {
-        const focaveis = $$('a, button', menu);
-        const primeiro = focaveis[0];
-        const ultimo = focaveis[focaveis.length - 1];
-        if (evento.shiftKey && (document.activeElement === primeiro || document.activeElement === menu)) {
-          evento.preventDefault();
-          ultimo.focus();
-        } else if (!evento.shiftKey && document.activeElement === ultimo) {
-          evento.preventDefault();
-          primeiro.focus();
-        }
-      }
-    });
-  }
+    }
+  });
 
   // ---------------------------------------------------------------
   // Barra flutuante em pílula: só aparece quando as ações principais da tela

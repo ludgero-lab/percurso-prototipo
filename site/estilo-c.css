@@ -69,6 +69,35 @@
   background: var(--fundo);
 }
 
+/* Link que leva a outro lugar: texto sem sublinhado e seta fina (inserida por comum-c.js).
+   O que abre no mesmo lugar usa .abre, com + e −. */
+.link-seta {
+  gap: 8px;
+  text-decoration: none;
+}
+
+.seta {
+  flex: none;
+  width: 20px;
+  height: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .seta {
+    transition: transform 200ms ease;
+  }
+
+  .link-seta:focus-visible .seta {
+    transform: translateX(4px);
+  }
+
+  @media (hover: hover) {
+    .link-seta:hover .seta {
+      transform: translateX(4px);
+    }
+  }
+}
+
 .link-centro {
   justify-self: center;
   align-self: center;
@@ -171,38 +200,62 @@
   justify-content: space-between;
 }
 
-/* Início: menu à vista e centralizado, no lugar do ícone */
+/* Início: só o ícone de menu, numa faixa mais baixa, para o nome subir */
 .cabecalho-inicio {
-  justify-content: center;
-}
-
-.menu-visivel {
-  list-style: none;
-  display: flex;
-  justify-content: center;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-}
-
-.menu-visivel a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 12px;
-  text-decoration: none;
-}
-
-.menu-visivel a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  min-height: 56px;
+  padding-top: 8px;
+  padding-bottom: 0;
 }
 
 /* ---------- Menu ---------- */
 
+/* Fechar no lugar do ícone que abriu, listas com rolagem própria e atalhos sempre à vista */
 .menu-c {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px calc(16px + env(safe-area-inset-bottom)) 20px;
   border-radius: var(--raio-cartao) 0 0 var(--raio-cartao);
   border-left: 0;
+}
+
+#botao-fechar-menu {
+  align-self: flex-end;
+}
+
+.menu-listas {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.menu-grupo {
+  margin: 0 0 4px;
+  padding: 0 8px;
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+
+.menu-c .menu-blocos a {
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.menu-c li:last-child a {
+  border-bottom: 0;
+}
+
+/* O anel de foco fica por dentro: a lista rola e cortaria o de fora */
+.menu-listas a:focus-visible {
+  outline-offset: -3px;
+}
+
+.menu-atalhos {
+  display: grid;
+  gap: 8px;
+  padding: 16px 8px 0 0;
+  border-top: 1px solid var(--linha);
 }
 
 /* ---------- Rodapé ---------- */
@@ -338,7 +391,7 @@ main > .secao:last-child {
 /* ---------- 1. Cabeçalho (estrutura do hero iceberg, sem imagem) ---------- */
 
 .topo {
-  padding: 24px 20px 48px;
+  padding: 0 20px 48px;
   scroll-margin-top: 0;
   text-align: center;
 }
@@ -367,6 +420,7 @@ main > .secao:last-child {
 
 .topo-apoio {
   margin: 0;
+  text-align: left;
   text-wrap: pretty;
 }
 
@@ -497,7 +551,11 @@ main > .secao:last-child {
 
 /* "Outro motivo": campo para a pessoa contar o motivo da busca (nada é guardado nem enviado) */
 .campo-outros {
-  margin: 0 0 12px;
+  margin: 12px 0 0;
+}
+
+#texto-sentimento {
+  margin: 0;
 }
 
 .campo-outros .apoio {
@@ -518,12 +576,6 @@ main > .secao:last-child {
 
 .campo-outros .botao {
   margin-top: 12px;
-}
-
-.resposta-acoes {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
 }
 
 /* ---------- 7. Aqui você pode falar à vontade: cartões lado a lado ---------- */
@@ -829,6 +881,11 @@ main > .secao:last-child {
 
 .cabecalho-fluxo-c .fluxo-topo {
   gap: 8px;
+}
+
+/* Ícone de menu no mesmo canto das outras páginas */
+.cabecalho-fluxo-c #botao-menu {
+  margin: 0 -8px 0 auto;
 }
 
 .cabecalho-fluxo-c .progresso,
