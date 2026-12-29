@@ -355,9 +355,12 @@ window.PercursoC = (function () {
       document.addEventListener('DOMContentLoaded', () => {
         pontoGuardado.abertos.forEach((id) => {
           const el = document.getElementById(id);
-          if (!el) return;
-          if (el.tagName === 'DETAILS') el.open = true;
-          else el.click();
+          if (el && el.tagName === 'DETAILS') el.open = true;
+        });
+        // Botões que abrem no lugar: um deles já vem aberto, então também pode ser preciso fechar
+        $$('main [data-abre]').forEach((el) => {
+          const aberto = el.getAttribute('aria-expanded') === 'true';
+          if (aberto !== pontoGuardado.abertos.includes(el.id)) el.click();
         });
         irAoPonto(pontoGuardado);
       });
@@ -376,6 +379,7 @@ window.PercursoC = (function () {
       const anotar = () => { clearTimeout(espera); espera = setTimeout(guardarPonto, 200); };
       window.addEventListener('scroll', anotar, { passive: true });
       document.addEventListener('toggle', anotar, true);
+      document.addEventListener('click', (evento) => { if (evento.target.closest('[data-abre]')) anotar(); });
     });
     // Ao sair por um link, anota na hora
     document.addEventListener('click', (evento) => {

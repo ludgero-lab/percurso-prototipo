@@ -129,7 +129,8 @@
 }
 
 /* Tudo que abre no mesmo lugar: "Ver as 8 etapas", "O que é o quiz?" e os convites.
-   details/summary ou, nas etapas, um botão com aria-expanded; + fechado, − aberto. */
+   details/summary, com + fechado e − aberto. .abre-botao é o "Recolher" do fim da lista.
+   .ajuda-botao ("Como ela pode ajudar") usa o mesmo sinal, à direita. */
 .abre > summary,
 .abre-botao {
   display: inline-flex;
@@ -145,6 +146,13 @@
   list-style: none;
 }
 
+/* Com o teclado, o foco não para atrás da barra em pílula */
+.abre > summary,
+.abre-botao,
+.ajuda-botao {
+  scroll-margin-bottom: calc(var(--altura-barra) + 16px);
+}
+
 .abre > summary::-webkit-details-marker {
   display: none;
 }
@@ -157,7 +165,8 @@
 
 .abre > summary::after,
 .abre-convite[open] .convite-acao::after,
-.abre-botao::after {
+.abre-botao::after,
+.ajuda-botao::after {
   content: "+";
   display: grid;
   place-items: center;
@@ -173,7 +182,8 @@
 
 .abre[open] > summary::after,
 .abre[open] .convite-acao::after,
-.abre-botao[aria-expanded="true"]::after {
+.abre-botao::after,
+.ajuda-botao[aria-expanded="true"]::after {
   content: "−";
 }
 
@@ -223,8 +233,8 @@
   text-underline-offset: 3px;
 }
 
-.abre-convite[open] .quando-fechado,
-.abre-convite:not([open]) .quando-aberto {
+.abre[open] .quando-fechado,
+.abre:not([open]) .quando-aberto {
   display: none;
 }
 
@@ -515,46 +525,101 @@ main > .secao:last-child {
   margin: 0;
 }
 
+/* ---------- 4. Como ela pode ajudar ---------- */
+
+/* Itens de lista, não cartões: palavra um pouco maior que o texto e linhas finas entre eles */
+.ajuda {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.ajuda > li + li {
+  border-top: 1px solid var(--linha);
+}
+
+.ajuda-botao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ajuda p {
+  margin: 0;
+  padding: 4px 40px 16px 0; /* longe do contorno de foco e sem passar por baixo do sinal */
+}
+
 /* ---------- 5. Como é uma sessão ---------- */
 
+/* Linha do tempo: círculos numerados ligados por uma linha fina, os dois decorativos */
 .etapas {
   counter-reset: etapa;
   list-style: none;
-  display: grid;
-  gap: 12px;
   margin: 0 0 8px;
   padding: 0;
 }
 
 .etapas > li {
   counter-increment: etapa;
-  display: grid;
-  grid-template-columns: 32px 1fr;
-  gap: 12px;
+  position: relative;
+  padding: 0 0 20px 44px;
+}
+
+.etapas > li:last-child {
+  padding-bottom: 8px;
 }
 
 .etapas > li::before {
   content: counter(etapa);
+  content: counter(etapa) / ""; /* sem leitura: a lista já diz a posição */
+  position: absolute;
+  top: 0;
+  left: 0;
   display: grid;
   place-items: center;
   width: 32px;
   height: 32px;
   border-radius: 50%;
   background: var(--superficie-forte);
-  font-weight: 700;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.etapas > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 32px;
+  bottom: 0;
+  left: 15.5px;
+  width: 1px;
+  background: var(--borda);
 }
 
 .etapas p {
   margin: 0;
-  padding-top: 4px; /* alinha a primeira linha ao centro do número */
 }
 
-.etapa-detalhe {
-  display: none;
+.etapa-nome {
+  padding-top: 4px; /* alinha o nome ao centro do número */
+  font-size: 1rem;
+  font-weight: 500;
 }
 
-.etapas.com-detalhe .etapa-detalhe {
-  display: inline;
+.etapa-texto {
+  font-size: 0.9375rem;
+  color: var(--texto-suave);
 }
 
 .sessao-online {

@@ -71,12 +71,25 @@
   }
 
   // ---------------------------------------------------------------
-  // As 8 etapas: "Ler mais" completa cada linha com o detalhe, no mesmo lugar
+  // Como ela pode ajudar: um item aberto por vez; tocar no aberto o fecha
   // ---------------------------------------------------------------
-  const botaoEtapas = $('#etapas-mais');
-  botaoEtapas.addEventListener('click', () => {
-    const aberto = $('#lista-etapas').classList.toggle('com-detalhe');
-    botaoEtapas.setAttribute('aria-expanded', String(aberto));
+  const botoesAjuda = $$('#lista-ajuda [data-abre]');
+  botoesAjuda.forEach((botao) => botao.addEventListener('click', () => {
+    const abrir = botao.getAttribute('aria-expanded') !== 'true';
+    botoesAjuda.forEach((outro) => {
+      const aberto = abrir && outro === botao;
+      outro.setAttribute('aria-expanded', String(aberto));
+      document.getElementById(outro.getAttribute('aria-controls')).hidden = !aberto;
+    });
+  }));
+
+  // ---------------------------------------------------------------
+  // As 8 etapas: o botão do fim da lista fecha e devolve o foco ao controle do topo
+  // ---------------------------------------------------------------
+  $('#etapas-recolher').addEventListener('click', () => {
+    const etapas = $('#etapas');
+    etapas.open = false;
+    $('summary', etapas).focus();
   });
 
   // ---------------------------------------------------------------

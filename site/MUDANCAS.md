@@ -10,9 +10,15 @@ A C é um site completo: Início, quiz, páginas internas (Atendimento e Dúvida
 
 ## 0. Revisão de 28/12 (vale sobre o resto deste arquivo e sobre a especificação)
 
-### Quinta rodada de 28/12: um cartão a menos e seta no convite
+### Rodada de 29/12: itens que abrem e linha do tempo
 
 Onde houver diferença, a rodada mais recente vale sobre as de baixo.
+
+- **Convites:** em "Quem é", "Quer conhecer essa história?". A especificação desta rodada citava o sinal +, mas a seta tinha sido pedida logo antes; ficou a seta.
+- **Como ela pode ajudar:** botões com `aria-expanded`, e não `details`, para abrir um por vez em qualquer navegador. A volta de outra página devolve o item que estava aberto, ou nenhum (`comum-c.js`).
+- **8 etapas:** saíram "Cada pessoa segue no seu ritmo." e o "Ler mais". Os números são decorativos: o leitor de tela já anuncia a posição na lista.
+
+### Quinta rodada de 28/12: um cartão a menos e seta no convite
 
 - **"Online ou no consultório: você escolhe":** o cartão saiu; ficam três em "Aqui você pode falar à vontade". No Início, online ou presencial continua em "O que é" e em "Como é uma sessão"; o bairro e a rota ficam só em Atendimento.
 - **Convite:** "Continue lendo e entenda melhor", com a seta dos links logo depois do texto. "Continue lendo", em "Quem é", ganhou a mesma seta, para os dois ficarem iguais. Aberto, continua "Recolher" com −. Observar no teste se alguém espera ir para outra página.
@@ -179,6 +185,6 @@ A C segue a referência de estrutura e cartões em tons de cinza, para que a fas
 | `estilo-c.css` | Só o que muda em relação a `../estilo.css`, em ordem: tokens, componentes, moldura, Início, páginas internas, agendamento, baralho, quiz, movimento |
 | `comum-c.js` | Moldura da página (cabeçalho, menu, rodapé, barra, voltar ao topo, aviso) e o componente de baralho |
 | `conteudo-seletor.js` | Rótulos e textos do seletor "Como você se sente hoje?" (única fonte desses textos) |
-| `inicio-c.js` | Monta o seletor a partir de `conteudo-seletor.js` e controla as 8 etapas e os cartões lado a lado |
+| `inicio-c.js` | Monta o seletor a partir de `conteudo-seletor.js` e controla os itens de "Como ela pode ajudar", as 8 etapas e os cartões lado a lado |
 | `quiz-c.js` | Perguntas, resultado, e-mail simulado e "Refazer o quiz" |
 | `agendar-c.js` | Navegação entre os passos do agendamento (a lógica está em `../agendamento.js`) |

@@ -49,7 +49,7 @@
       <p>Professora de Letras, chegou à parapsicologia pela curiosidade sobre fenômenos que aconteciam com ela. Atende como parapsicóloga clínica há sete anos, com formação pelo Sistema Grisa.</p>
       <details class="abre abre-convite" id="quem-e-mais">
         <summary>
-          <span class="convite-linha">Quer conhecer melhor a Maria Clara?</span>
+          <span class="convite-linha">Quer conhecer essa história?</span>
           <span class="convite-acao"><span class="quando-fechado">Continue lendo</span><span class="quando-aberto">Recolher</span></span>
         </summary>
         <div class="abre-conteudo">
@@ -74,10 +74,20 @@
     <section class="secao" id="como-ajuda" aria-labelledby="titulo-como-ajuda">
       <h2 id="titulo-como-ajuda" tabindex="-1">Como ela pode ajudar</h2>
       <p>Sem prometer milagres, o trabalho busca ajudar você a:</p>
-      <ul class="lista-texto">
-        <li>Conduzir o seu caminho, com novas percepções diante das dificuldades.</li>
-        <li>Sintonizar com o seu jeito de ser e estar hoje, sem as sombras do passado.</li>
-        <li>Aliviar tensões e pressões que alimentam o medo de sofrer e o medo de morrer.</li>
+      <!-- Um aberto por vez; o primeiro já vem aberto (inicio-c.js) -->
+      <ul class="ajuda" id="lista-ajuda" role="list">
+        <li>
+          <button type="button" class="ajuda-botao" id="ajuda-conduzir" data-abre aria-expanded="true" aria-controls="ajuda-conduzir-texto">Conduzir</button>
+          <p id="ajuda-conduzir-texto">o seu caminho, com novas percepções diante das dificuldades.</p>
+        </li>
+        <li>
+          <button type="button" class="ajuda-botao" id="ajuda-sintonizar" data-abre aria-expanded="false" aria-controls="ajuda-sintonizar-texto">Sintonizar</button>
+          <p id="ajuda-sintonizar-texto" hidden>com o seu jeito de ser e estar hoje, sem as sombras do passado.</p>
+        </li>
+        <li>
+          <button type="button" class="ajuda-botao" id="ajuda-aliviar" data-abre aria-expanded="false" aria-controls="ajuda-aliviar-texto">Aliviar</button>
+          <p id="ajuda-aliviar-texto" hidden>tensões e pressões que alimentam o medo de sofrer e o medo de morrer.</p>
+        </li>
       </ul>
       <a class="link link-seta" href="atendimento.html">Ver o atendimento</a>
     </section>
@@ -86,28 +96,22 @@
     <section class="secao" id="sessao" aria-labelledby="titulo-sessao">
       <h2 id="titulo-sessao" tabindex="-1">Como é uma sessão</h2>
       <p>Cerca de 1h30, online ou presencial.</p>
-      <ul class="lista-texto">
-        <li>Conhecer a sua história.</li>
-        <li>Olhar para os sentimentos que mais marcam a sua vida.</li>
-        <li>Definir metas a curto, médio e longo prazo, juntos.</li>
-        <li>Tarefas entre as sessões, no seu tempo.</li>
-      </ul>
+      <p>Começamos pela sua história e seguimos no seu ritmo, com metas definidas juntos.</p>
       <details class="abre" id="etapas">
-        <summary><span>Ver as 8 etapas</span></summary>
+        <summary><span class="quando-fechado">Ver as 8 etapas</span><span class="quando-aberto">Recolher as etapas</span></summary>
         <div class="abre-conteudo">
-          <p>Cada pessoa segue no seu ritmo.</p>
-          <!-- Fechada, a lista mostra só o nome; "Ler mais" completa cada frase no lugar (inicio-c.js) -->
-          <ol class="etapas" id="lista-etapas">
-            <li><p><strong>Sua história</strong><span class="etapa-detalhe">. Ficha de anamnese escrita.</span></p></li>
-            <li><p><strong>Tabela familiar</strong><span class="etapa-detalhe">. A sua posição na família e a relação com os sentimentos.</span></p></li>
-            <li><p><strong>Orientação</strong><span class="etapa-detalhe">. Estudos, áudios, relaxamento e respiração.</span></p></li>
-            <li><p><strong>Terapia eletrônica</strong><span class="etapa-detalhe">. Áudios e filmes que ajudam a ver o passado com mais clareza.</span></p></li>
-            <li><p><strong>Cinco maiores sentimentos</strong><span class="etapa-detalhe"> nas principais fases da sua vida.</span></p></li>
-            <li><p><strong>Metas</strong><span class="etapa-detalhe"> a curto, médio e longo prazo.</span></p></li>
-            <li><p><strong>Hipnose</strong><span class="etapa-detalhe"> para compreender melhor a situação.</span></p></li>
-            <li><p><strong>Tarefas em casa</strong><span class="etapa-detalhe">, no seu tempo, para organizar a mente.</span></p></li>
+          <!-- Linha do tempo: os círculos e a linha são decorativos (estilo-c.css) -->
+          <ol class="etapas" role="list">
+            <li><p class="etapa-nome">Sua história</p><p class="etapa-texto">Ficha de anamnese escrita.</p></li>
+            <li><p class="etapa-nome">Tabela familiar</p><p class="etapa-texto">A sua posição na família e a relação com os sentimentos.</p></li>
+            <li><p class="etapa-nome">Orientação</p><p class="etapa-texto">Estudos, áudios, relaxamento e respiração.</p></li>
+            <li><p class="etapa-nome">Terapia eletrônica</p><p class="etapa-texto">Áudios e filmes que ajudam a ver o passado com mais clareza.</p></li>
+            <li><p class="etapa-nome">Cinco maiores sentimentos</p><p class="etapa-texto">Nas principais fases da sua vida.</p></li>
+            <li><p class="etapa-nome">Metas</p><p class="etapa-texto">A curto, médio e longo prazo.</p></li>
+            <li><p class="etapa-nome">Hipnose</p><p class="etapa-texto">Para compreender melhor a situação.</p></li>
+            <li><p class="etapa-nome">Tarefas em casa</p><p class="etapa-texto">No seu tempo, para organizar a mente.</p></li>
           </ol>
-          <button type="button" class="abre-botao" id="etapas-mais" data-abre aria-expanded="false" aria-controls="lista-etapas"><span>Ler mais</span></button>
+          <button type="button" class="abre-botao" id="etapas-recolher"><span>Recolher as etapas</span></button>
         </div>
       </details>
       <p class="sessao-online"><strong>Sessão online:</strong> Dura o mesmo que a presencial, cerca de uma hora e meia, por WhatsApp ou Google Meet. Atende brasileiros de qualquer região e que moram no exterior.</p>
